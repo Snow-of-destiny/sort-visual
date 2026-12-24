@@ -4,6 +4,7 @@
 typedef struct {
     int cmp_count;
     int swap_count;
+    int move_count;
 } Metric;
 
 void resetMetric(Metric* m);
