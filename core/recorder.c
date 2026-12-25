@@ -1,133 +1,184 @@
 #include <stdlib.h>
 #include <string.h>
-#include <stdio.h>
 #include "recorder.h"
 
-#define INIT_STEP_CAP 16
+#define INIT_CAP 128
 
-StepRecord* createRecord(int len)
+static int growEvents(StepRecord* rec)
 {
-    StepRecord* rec = (StepRecord*)malloc(sizeof(StepRecord));
-    if (rec == NULL) {
-        return NULL;
+    int newCap;
+    StepEvent* p;
+
+    if (rec->event_cnt < rec->event_cap) {
+        return 1;
     }
 
-    rec->arr_len = len;
-    rec->step_cnt = 0;
-    rec->step_cap = INIT_STEP_CAP;
+    newCap = rec->event_cap * 2;
+    if (newCap > REC_MAX_EVENTS) {
+        newCap = REC_MAX_EVENTS;
+    }
+    if (newCap <= rec->event_cap) {
+        return 0;
+    }
 
-    rec->steps = (int**)malloc((size_t)rec->step_cap * sizeof(int*));
-    rec->events = (StepEvent*)malloc((size_t)rec->step_cap * sizeof(StepEvent));
+    p = (StepEvent*)realloc(rec->events, (size_t)newCap * sizeof(StepEvent));
+    if (p == 0) {
+        return 0;
+    }
 
-    rec->event_cnt = 0;
-    rec->event_cap = rec->step_cap;
+    rec->events = p;
+    rec->event_cap = newCap;
+    return 1;
+}
 
-    if (rec->steps == NULL || rec->events == NULL) {
-        free(rec->steps);
+static int growSnaps(StepRecord* rec)
+{
+    int newCap;
+    int** p;
+
+    if (rec->snap_cnt < rec->snap_cap) {
+        return 1;
+    }
+
+    newCap = rec->snap_cap * 2;
+    p = (int**)realloc(rec->snaps, (size_t)newCap * sizeof(int*));
+    if (p == 0) {
+        return 0;
+    }
+
+    rec->snaps = p;
+    rec->snap_cap = newCap;
+    return 1;
+}
+
+StepRecord* recCreate(int n)
+{
+    StepRecord* rec;
+
+    if (n < 0 || n > REC_MAX_ITEMS) {
+        return 0;
+    }
+
+    rec = (StepRecord*)calloc(1, sizeof(StepRecord));
+    if (rec == 0) {
+        return 0;
+    }
+
+    rec->n = n;
+    rec->event_cap = INIT_CAP;
+    rec->snap_cap = INIT_CAP;
+    rec->events = (StepEvent*)malloc((size_t)rec->event_cap * sizeof(StepEvent));
+    rec->snaps = (int**)malloc((size_t)rec->snap_cap * sizeof(int*));
+
+    if (rec->events == 0 || rec->snaps == 0) {
         free(rec->events);
+        free(rec->snaps);
         free(rec);
-        return NULL;
+        return 0;
     }
 
     return rec;
 }
 
-void recordEvent(StepRecord* rec, EventKind kind, int i, int j, int pivot)
+void recFree(StepRecord* rec)
 {
-    if (rec == NULL) {
+    int i;
+
+    if (rec == 0) {
         return;
     }
 
-    if (rec->event_cnt >= rec->event_cap) {
-        int new_cap = rec->event_cap * 2;
-
-        StepEvent* p = (StepEvent*)realloc(
-            rec->events,
-            (size_t)new_cap * sizeof(StepEvent)
-        );
-
-        if (p == NULL) {
-            return;
-        }
-
-        rec->events = p;
-        rec->event_cap = new_cap;
+    for (i = 0; i < rec->snap_cnt; i++) {
+        free(rec->snaps[i]);
     }
 
-    rec->events[rec->event_cnt].kind = kind;
-    rec->events[rec->event_cnt].i = i;
-    rec->events[rec->event_cnt].j = j;
-    rec->events[rec->event_cnt].pivot = pivot;
-    rec->event_cnt++;
-}
-
-void saveStep(StepRecord* rec, int* arr)
-{
-    // 关键：rec == NULL 时直接不录制
-    if (rec == NULL || arr == NULL || rec->arr_len <= 0) {
-        return;
-    }
-
-    if (rec->step_cnt >= rec->step_cap) {
-        int new_cap = rec->step_cap * 2;
-
-        int** p_steps = (int**)realloc(
-            rec->steps,
-            (size_t)new_cap * sizeof(int*)
-        );
-
-        if (p_steps == NULL) {
-            return;
-        }
-
-        rec->steps = p_steps;
-        rec->step_cap = new_cap;
-    }
-
-    int* snapshot = (int*)malloc((size_t)rec->arr_len * sizeof(int));
-    if (snapshot == NULL) {
-        return;
-    }
-
-    memcpy(snapshot, arr, (size_t)rec->arr_len * sizeof(int));
-    rec->steps[rec->step_cnt++] = snapshot;
-}
-
-void printAllSteps(StepRecord* rec)
-{
-    if (rec == NULL) {
-        return;
-    }
-
-    for (int s = 0; s < rec->step_cnt; s++) {
-        printf("step %d: ", s);
-
-        for (int i = 0; i < rec->arr_len; i++) {
-            printf("%d ", rec->steps[s][i]);
-        }
-
-        if (s < rec->event_cnt) {
-            const StepEvent* e = &rec->events[s];
-            printf(" [event=%d i=%d j=%d pivot=%d]",
-                   e->kind, e->i, e->j, e->pivot);
-        }
-
-        printf("\n");
-    }
-}
-
-void freeRecord(StepRecord* rec)
-{
-    if (rec == NULL) {
-        return;
-    }
-
-    for (int i = 0; i < rec->step_cnt; i++) {
-        free(rec->steps[i]);
-    }
-
-    free(rec->steps);
+    free(rec->snaps);
     free(rec->events);
     free(rec);
 }
 
+int recSnapshot(StepRecord* rec, const int* arr)
+{
+    int* copy;
+
+    if (rec == 0 || arr == 0 || rec->n <= 0 || rec->truncated) {
+        return (rec != 0 && rec->snap_cnt > 0) ? rec->snap_cnt - 1 : -1;
+    }
+
+    if (!growSnaps(rec)) {
+        rec->truncated = 1;
+        return rec->snap_cnt > 0 ? rec->snap_cnt - 1 : -1;
+    }
+
+    copy = (int*)malloc((size_t)rec->n * sizeof(int));
+    if (copy == 0) {
+        rec->truncated = 1;
+        return rec->snap_cnt > 0 ? rec->snap_cnt - 1 : -1;
+    }
+
+    memcpy(copy, arr, (size_t)rec->n * sizeof(int));
+    rec->snaps[rec->snap_cnt] = copy;
+    rec->snap_cnt++;
+    return rec->snap_cnt - 1;
+}
+
+void recEvent(StepRecord* rec, EventKind kind, int i, int j,
+              int value, int pivot, const wchar_t* note)
+{
+    StepEvent* e;
+    int k;
+
+    if (rec == 0 || rec->truncated) {
+        return;
+    }
+
+    if (rec->event_cnt >= REC_MAX_EVENTS) {
+        rec->truncated = 1;
+        return;
+    }
+
+    if (!growEvents(rec)) {
+        rec->truncated = 1;
+        return;
+    }
+
+    e = &rec->events[rec->event_cnt];
+    e->kind = kind;
+    e->i = i;
+    e->j = j;
+    e->value = value;
+    e->pivot = pivot;
+    e->snap = rec->snap_cnt > 0 ? rec->snap_cnt - 1 : -1;
+
+    if (note != 0) {
+        for (k = 0; k < 119 && note[k] != 0; k++) {
+            e->note[k] = note[k];
+        }
+        e->note[k] = 0;
+    } else {
+        e->note[0] = 0;
+    }
+
+    rec->event_cnt++;
+}
+
+const int* recSnapshotAt(const StepRecord* rec, int eventIndex)
+{
+    int idx;
+
+    if (rec == 0 || eventIndex < 0 || eventIndex >= rec->event_cnt) {
+        return 0;
+    }
+
+    idx = rec->events[eventIndex].snap;
+    if (idx < 0 || idx >= rec->snap_cnt) {
+        return 0;
+    }
+
+    return rec->snaps[idx];
+}
+
+int recIsTruncated(const StepRecord* rec)
+{
+    return (rec != 0 && rec->truncated) ? 1 : 0;
+}
