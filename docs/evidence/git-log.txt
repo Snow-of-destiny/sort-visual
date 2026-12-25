@@ -1,5 +1,6 @@
 === git log --graph --oneline --all --decorate ===
-*   e36b926 (HEAD -> main) merge: 解决 README 协作记录描述的合并冲突（docs/review-b）
+* 4ed5efa (HEAD -> main, tag: v1.0) docs: 导出最终分支拓扑与提交记录（验收证据）
+*   e36b926 merge: 解决 README 协作记录描述的合并冲突（docs/review-b）
 |\  
 | * 370c6c1 (docs/review-b) docs: 补充冲突合并提交的父提交说明（review-b）
 * |   e80035a merge: 补充 Git 协作记录（docs/review-a）
@@ -38,9 +39,6 @@
 | * 9999aec Add null check in resetMetric function
 | * 9495111 Add move_count to Metric struct
 | * cdb2029 feat: 提交排序核心模块，包含5种排序、metrics统计、recorder快照
-| | * 9392fc0 (import/final) chore: 导入最终源码、文档与验收材料
-| |/  
-|/|   
 * |   43c4f78 (origin/main, origin/HEAD) Merge pull request #2 from Snow-of-destiny/docs/feature-proposal
 |\ \  
 | |/  
@@ -52,6 +50,7 @@
 * 396b484 Initial commit
 
 === 提交明细（最近 30 条） ===
+4ed5efa  2026-12-25  杰瑞9116  docs: 导出最终分支拓扑与提交记录（验收证据）
 e36b926  2026-12-25  杰瑞9116  merge: 解决 README 协作记录描述的合并冲突（docs/review-b）
 e80035a  2026-12-25  杰瑞9116  merge: 补充 Git 协作记录（docs/review-a）
 34286b4  2026-12-25  杰瑞9116  docs: 补充合并冲突的文件与解决方式（review-a）
@@ -69,7 +68,6 @@ f9c82a0  2026-12-25  杰瑞9116  merge: 播放状态机与数据集（feature/pl
 3732470  2026-12-25  杰瑞9116  feat(player): 播放状态机与数据集生成、自定义输入解析
 f35556e  2026-12-25  杰瑞9116  merge: 算法核心事件流模块（feature/core-engine）
 f8ea2a3  2026-12-25  杰瑞9116  refactor(core): 统一事件流+按需快照录制接口，五种算法接入
-9392fc0  2026-12-25  杰瑞9116  chore: 导入最终源码、文档与验收材料
 6ddfc41  2026-12-25  XiaoYuan-acm  Update sort.c
 145096c  2026-12-25  XiaoYuan-acm  Update recorder.c
 322a986  2026-12-25  XiaoYuan-acm  Update recorder.h
@@ -91,7 +89,6 @@ cdb2029  2026-12-03  XiaoYuan-acm  feat: 提交排序核心模块，包含5种�
   feature/player-datasets
   feature/tests
   feature/ui-view
-  import/final
 * main
   remotes/origin/HEAD -> origin/main
   remotes/origin/docs/feature-proposal
