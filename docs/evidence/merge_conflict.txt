@@ -1,0 +1,41 @@
+$ git merge --no-ff docs/review-b
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 21 commits.
+  (use "git push" to publish your local commits)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/evidence/merge_conflict.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git diff README.md
+diff --cc README.md
+index c77f14d,810ae21..0000000
+--- a/README.md
++++ b/README.md
+@@@ -250,7 -250,7 +250,11 @@@ ALL TESTS PASSE
+  - 主干 `main` 始终保持可编译、可运行；
+  - 功能分支：`feature/core-engine`（算法核心）、`feature/ui-view`（界面）、`feature/player-datasets`（播放与数据）、`docs/feature-proposal`（文档）；
+  - 已完成文档选题 PR（#2）合并；其余功能分支按模块拆分提交，可追溯每个文件的演进；
+++<<<<<<< HEAD
+ +- 开发过程中**实际制造并解决了一次合并冲突**（冲突文件：README.md；解决方式：保留双方信息并统一措辞），记录见 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
+++=======
++ - 开发过程中实际制造并解决了一次合并冲突，冲突过程和合并提交（保留两个父提交）记录在 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
+++>>>>>>> docs/review-b
+  - 提交信息采用 `type(scope): 摘要` 约定（`feat` / `fix` / `docs` / `test` / `build`）。
+  
+  > 由于答辩环境网络受限，最新代码与分支已在本地仓库整理完毕；推送与 PR 合并步骤见 Git 工作流文档第 5 节。
