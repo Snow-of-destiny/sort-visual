@@ -53,3 +53,12 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# 本项目构建目录与临时文件
+/build/
+/sv_dbg.log
+*.zip
+
+# 编辑器
+.vscode/
+.idea/
