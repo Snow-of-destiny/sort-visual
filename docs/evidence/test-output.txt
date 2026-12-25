@@ -1,0 +1,4 @@
+=== Sort Visualizer core tests ===
+
+PASS: 1119   FAIL: 0
+ALL TESTS PASSED
