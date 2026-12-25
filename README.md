@@ -250,7 +250,7 @@ ALL TESTS PASSED
 - 主干 `main` 始终保持可编译、可运行；
 - 功能分支：`feature/core-engine`（算法核心）、`feature/ui-view`（界面）、`feature/player-datasets`（播放与数据）、`docs/feature-proposal`（文档）；
 - 已完成文档选题 PR（#2）合并；其余功能分支按模块拆分提交，可追溯每个文件的演进；
-- 开发过程中**实际制造并解决了一次合并冲突**，冲突位置、解决方式与验证过程记录在 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
+- 开发过程中实际制造并解决了一次合并冲突，冲突过程和合并提交（保留两个父提交）记录在 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
 - 提交信息采用 `type(scope): 摘要` 约定（`feat` / `fix` / `docs` / `test` / `build`）。
 
 > 由于答辩环境网络受限，最新代码与分支已在本地仓库整理完毕；推送与 PR 合并步骤见 Git 工作流文档第 5 节。
