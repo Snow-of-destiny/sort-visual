@@ -8,7 +8,7 @@
 
 | 序号 | 交付物 | 要求 | 仓库位置 | 状态 |
 |---|---|---|---|---|
-| 1 | 代码仓库 | 完整源码、提交历史、分支与 PR | <https://github.com/Snow-of-destiny/sort-visual> | 已就绪（本地待推送） |
+| 1 | 代码仓库 | 完整源码、提交历史、分支与 PR | <https://github.com/Snow-of-destiny/sort-visual> | 已推送（main、9 个分支、v1.0 标签） |
 | 2 | 需求与设计文档 | Markdown，多级标题、列表、加粗、图片、表格 | [Project_Requirements_and_Design.md](../Project_Requirements_and_Design.md) | 完成 |
 | 3 | AI 提示词日志 | 3 次代表性交互：提示词、AI 输出、人工修改 | [AI_Prompts_Log.md](../AI_Prompts_Log.md) | 完成 |
 | 4 | 完整源代码 | 可编译运行，含构建脚本 | `main.c` `core/` `ui/` `datasets.*` `player.*` `build.bat` `Makefile` | 完成 |
@@ -59,4 +59,5 @@
 - [x] 设计文档版本号、日期、成员姓名已更新；
 - [x] 压缩包不包含临时文件、调试日志与旧截图；
 - [ ] 机房 MSVC 2022 复验（遗留事项，见验收报告第九节）；
-- [ ] GitHub 推送与 PR 页面（网络恢复后执行，步骤见 Git 工作流第五节）。
+- [x] GitHub 推送完成（main、9 个分支、v1.0 标签均已同步）；
+- [ ] PR 页面（可选加分项，当前采用分支合并记录，未单独创建 PR）。

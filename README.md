@@ -253,7 +253,7 @@ ALL TESTS PASSED
 - 开发过程中**实际制造并解决了一次合并冲突**（冲突文件：README.md；解决方式：保留双方信息并统一措辞），冲突现场与合并记录（保留两个父提交）见 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
 - 提交信息采用 `type(scope): 摘要` 约定（`feat` / `fix` / `docs` / `test` / `build`）。
 
-> 由于答辩环境网络受限，最新代码与分支已在本地仓库整理完毕；推送与 PR 合并步骤见 Git 工作流文档第 5 节。
+> 代码与分支已于 2026-12-26 推送至 GitHub（`main`、9 个分支与 `v1.0` 标签）；PR #2 已合并，其余分支以 Commits / Network 视图作为评审依据。
 
 ## 团队成员
 

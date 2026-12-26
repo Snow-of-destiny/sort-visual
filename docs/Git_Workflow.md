@@ -120,9 +120,9 @@ $ git diff README.md
 - 合并提交保留两个父提交，历史可追溯，评审时能看清“谁改了什么、为什么”；
 - 这次演练也验证了 `main` 始终可编译：冲突只涉及 README，解决后 `test_sort.exe` 全量回归通过。
 
-## 五、推送与 GitHub PR（网络恢复后执行）
+## 五、推送与 GitHub PR（已完成）
 
-答辩环境网络受限，最新代码与分支已在本地仓库整理完毕。网络恢复后按以下顺序推送：
+2026-12-26 已完成推送：`main`、9 个分支与 `v1.0` 标签均已同步至远端。以下命令保留作为复现参考：
 
 ```bash
 # 1. 推送所有分支
@@ -138,7 +138,8 @@ git push origin v1.0
 ```
 
 - 仓库地址：<https://github.com/Snow-of-destiny/sort-visual>
-- 已有 PR：#2 `docs/feature-proposal`（文档选题）已合并；
+- 推送结果：远端 `main` 与本地一致，9 个分支与 `v1.0` 标签均已存在；
+- PR：#2 `docs/feature-proposal`（文档选题）已合并；
 - 若课程要求补充 PR 页面，可从保留的功能分支向 `main` 发起 Review（分支已合并时 GitHub 会提示无差异，此时以 **Commits / Network** 视图作为评审依据），并在 PR 描述中附上本文件的验收记录；
 - 建议为 `main` 开启分支保护：要求至少 1 人 Approve、CI 通过后才能合并。
 
