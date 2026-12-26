@@ -122,7 +122,7 @@ $ git diff README.md
 
 ## 五、推送与 GitHub PR（已完成）
 
-2026-12-26 已完成推送：`main`、9 个分支与 `v1.0` 标签均已同步至远端。以下命令保留作为复现参考：
+2026-12-26 已完成推送：`main`、8 个本地功能/文档分支与 `v1.0` 标签均已同步至远端。以下命令保留作为复现参考：
 
 ```bash
 # 1. 推送所有分支
@@ -138,7 +138,7 @@ git push origin v1.0
 ```
 
 - 仓库地址：<https://github.com/Snow-of-destiny/sort-visual>
-- 推送结果：远端 `main` 与本地一致，9 个本地分支与 `v1.0` 标签均已存在（远端共 10 个分支）；
+- 推送结果：远端 `main` 与本地一致，8 个本地功能/文档分支与 `v1.0` 标签均已存在（远端共 10 个分支）；
 - PR：#1 `feature/core-engine`（核心算法）与 #2 `docs/feature-proposal`（文档选题）均已合并；
 - 若课程要求补充 PR 页面，可从保留的功能分支向 `main` 发起 Review（分支已合并时 GitHub 会提示无差异，此时以 **Commits / Network** 视图作为评审依据），并在 PR 描述中附上本文件的验收记录；
 - 建议为 `main` 开启分支保护：要求至少 1 人 Approve、CI 通过后才能合并。

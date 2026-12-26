@@ -138,7 +138,7 @@ ALL TESTS PASSED
 
 ## 九、遗留事项与后续动作
 
-已完成：2026-12-26 将 `main`、9 个本地分支与 `v1.0` 标签推送至 GitHub；PR #1/#2 已合并，冲突解决记录见 `docs/Git_Workflow.md` 与 `docs/evidence/merge_conflict.txt`。
+已完成：2026-12-26 将 `main`、8 个本地功能/文档分支与 `v1.0` 标签推送至 GitHub；PR #1/#2 已合并，冲突解决记录见 `docs/Git_Workflow.md` 与 `docs/evidence/merge_conflict.txt`。
 
 1. 在机房 **MSVC 2022** 环境按 README 复验一次构建（本机使用 TinyCC 完成功能验收）；
 2. 答辩前用 `--demo` 模式检查投影分辨率下的显示效果。
