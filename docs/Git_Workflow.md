@@ -89,10 +89,10 @@ Automatic merge failed; fix conflicts and then commit the result.
 $ git diff README.md
 <<<<<<< HEAD
 - 开发过程中**实际制造并解决了一次合并冲突**（冲突文件：README.md；
-  解决方式：保留双方信息并统一措辞），记录见 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
+  解决方式：保留双方信息并统一措辞），记录见 [docs/Git_Workflow.md](Git_Workflow.md)；
 =======
 - 开发过程中实际制造并解决了一次合并冲突，冲突过程和合并提交（保留两个父提交）
-  记录在 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
+  记录在 [docs/Git_Workflow.md](Git_Workflow.md)；
 >>>>>>> docs/review-b
 ```
 
@@ -110,7 +110,7 @@ $ git diff README.md
 ```markdown
 - 开发过程中**实际制造并解决了一次合并冲突**（冲突文件：README.md；
   解决方式：保留双方信息并统一措辞），冲突现场与合并记录（保留两个父提交）
-  见 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
+  见 [docs/Git_Workflow.md](Git_Workflow.md)；
 ```
 
 ### 4.4 经验
