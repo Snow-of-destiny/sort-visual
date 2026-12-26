@@ -363,8 +363,14 @@ static void doAction(App* app, int id)
 
     if (id == ID_LOAD) {
         stopPlay(app);
-        loadData(app, 1);
-        resetToStart(app);
+        if (GetWindowTextLengthW(app->edit) > 0) {
+            loadData(app, 0);
+        } else if (app->loaded) {
+            resetToStart(app);
+        } else {
+            loadData(app, 1);
+            resetToStart(app);
+        }
         return;
     }
 

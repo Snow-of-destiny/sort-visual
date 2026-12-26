@@ -4,7 +4,7 @@
 编译器：Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64
 命令：build.bat（仓库根目录）
 结果：退出码 0，生成 build\sort_visual.exe（175,616 字节）与 build\test_sort.exe（170,496 字节）
-说明：日志中的 C4996 为 MSVC 对 _snwprintf / wcsncpy 等传统 C 运行时函数的安全告警，不阻断构建，不影响运行；本次仅将 build.bat 的提示文本改为 ASCII，编译参数未变。
+说明：日志中的 C4996 为 MSVC 对 _snwprintf / wcsncpy 等传统 C 运行时函数的安全告警，不阻断构建，不影响运行；2026-12-26 重建复核在修正“载入 / 重置”行为后再次执行，编译参数未变，产物大小与测试结果一致。
 
 --- 构建日志 ---
 **********************************************************************
