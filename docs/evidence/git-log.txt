@@ -1,45 +1,51 @@
+=== 说明：本文件为最终交付前的 Git 历史快照；本文件自身的更新提交不在下方列表中 ===
 === git log --graph --oneline --all --decorate ===
-* 4ed5efa (HEAD -> main, tag: v1.0) docs: 导出最终分支拓扑与提交记录（验收证据）
+* a20d069 (HEAD -> main, origin/main, origin/HEAD) docs: 统一分支数量口径
+* e3dd50c docs: 补全 PR #1/#2 协作记录
+* 7d86d96 docs: 修复工作流自链接并同步最终推送状态
+* 90eb52e docs: 同步 GitHub 推送完成状态与交付说明
+* 8c57c8d docs: 更新最终分支拓扑快照
+* 4ed5efa (tag: v1.0) docs: 导出最终分支拓扑与提交记录（验收证据）
 *   e36b926 merge: 解决 README 协作记录描述的合并冲突（docs/review-b）
 |\  
-| * 370c6c1 (docs/review-b) docs: 补充冲突合并提交的父提交说明（review-b）
+| * 370c6c1 (origin/docs/review-b, docs/review-b) docs: 补充冲突合并提交的父提交说明（review-b）
 * |   e80035a merge: 补充 Git 协作记录（docs/review-a）
 |\ \  
 | |/  
 |/|   
-| * 34286b4 (docs/review-a) docs: 补充合并冲突的文件与解决方式（review-a）
+| * 34286b4 (origin/docs/review-a, docs/review-a) docs: 补充合并冲突的文件与解决方式（review-a）
 |/  
 *   c0513c4 merge: 文档定稿与验收材料（docs/acceptance）
 |\  
-| * 92f2ded (docs/acceptance) docs: 设计文档定稿、AI 提示词日志与验收材料
+| * 92f2ded (origin/docs/acceptance, docs/acceptance) docs: 设计文档定稿、AI 提示词日志与验收材料
 | * 0b87a01 docs: 完成 README、开源许可证与六张运行截图
 |/  
 *   a861259 merge: 自动化测试与 UI 冒烟脚本（feature/tests）
 |\  
-| * a636e02 (feature/tests) test: 覆盖五种算法与计数口径的 1119 条断言及 UI 冒烟脚本
+| * a636e02 (origin/feature/tests, feature/tests) test: 覆盖五种算法与计数口径的 1119 条断言及 UI 冒烟脚本
 |/  
 *   e6d2c84 merge: 构建脚本与仓库配置（feature/build）
 |\  
-| * ca74cf6 (feature/build) build: 提供 MSVC / MinGW / TinyCC 构建脚本与仓库配置
+| * ca74cf6 (origin/feature/build, feature/build) build: 提供 MSVC / MinGW / TinyCC 构建脚本与仓库配置
 |/  
 *   e98692d merge: Win32 界面与交互（feature/ui-view）
 |\  
-| * a6f7d3a (feature/ui-view) feat(ui): 自绘控件与 GDI 双缓冲柱状图可视化
+| * a6f7d3a (origin/feature/ui-view, feature/ui-view) feat(ui): 自绘控件与 GDI 双缓冲柱状图可视化
 |/  
 *   f9c82a0 merge: 播放状态机与数据集（feature/player-datasets）
 |\  
-| * 3732470 (feature/player-datasets) feat(player): 播放状态机与数据集生成、自定义输入解析
+| * 3732470 (origin/feature/player-datasets, feature/player-datasets) feat(player): 播放状态机与数据集生成、自定义输入解析
 |/  
 *   f35556e merge: 算法核心事件流模块（feature/core-engine）
 |\  
-| * f8ea2a3 (feature/core-engine) refactor(core): 统一事件流+按需快照录制接口，五种算法接入
-| * 6ddfc41 (origin/feature/core-engine) Update sort.c
+| * f8ea2a3 (origin/feature/core-engine, feature/core-engine) refactor(core): 统一事件流+按需快照录制接口，五种算法接入
+| * 6ddfc41 Update sort.c
 | * 145096c Update recorder.c
 | * 322a986 Update recorder.h
 | * 9999aec Add null check in resetMetric function
 | * 9495111 Add move_count to Metric struct
 | * cdb2029 feat: 提交排序核心模块，包含5种排序、metrics统计、recorder快照
-* |   43c4f78 (origin/main, origin/HEAD) Merge pull request #2 from Snow-of-destiny/docs/feature-proposal
+* |   43c4f78 Merge pull request #2 from Snow-of-destiny/docs/feature-proposal
 |\ \  
 | |/  
 |/|   
@@ -50,6 +56,11 @@
 * 396b484 Initial commit
 
 === 提交明细（最近 30 条） ===
+a20d069  2026-12-26  D 贾锐业  docs: 统一分支数量口径
+e3dd50c  2026-12-26  D 贾锐业  docs: 补全 PR #1/#2 协作记录
+7d86d96  2026-12-26  D 贾锐业  docs: 修复工作流自链接并同步最终推送状态
+90eb52e  2026-12-26  杰瑞9116  docs: 同步 GitHub 推送完成状态与交付说明
+8c57c8d  2026-12-25  杰瑞9116  docs: 更新最终分支拓扑快照
 4ed5efa  2026-12-25  杰瑞9116  docs: 导出最终分支拓扑与提交记录（验收证据）
 e36b926  2026-12-25  杰瑞9116  merge: 解决 README 协作记录描述的合并冲突（docs/review-b）
 e80035a  2026-12-25  杰瑞9116  merge: 补充 Git 协作记录（docs/review-a）
@@ -75,10 +86,6 @@ f8ea2a3  2026-12-25  杰瑞9116  refactor(core): 统一事件流+按需快照录
 9495111  2026-12-25  XiaoYuan-acm  Add move_count to Metric struct
 43c4f78  2026-12-22  Snow-of-destiny  Merge pull request #2 from Snow-of-destiny/docs/feature-proposal
 8ffeef4  2026-12-22  Snow-of-destiny  docs: 添加系统架构图与界面布局参考图
-25ce4cc  2026-12-22  Snow-of-destiny  docs: 创建文档配图目录说明
-1bc4867  2026-12-22  Snow-of-destiny  docs: 添加项目需求与设计文档选题审核稿
-cdb2029  2026-12-03  XiaoYuan-acm  feat: 提交排序核心模块，包含5种排序、metrics统计、recorder快照
-396b484  2026-12-01  Snow-of-destiny  Initial commit
 
 === 分支列表 ===
   docs/acceptance
@@ -91,6 +98,13 @@ cdb2029  2026-12-03  XiaoYuan-acm  feat: 提交排序核心模块，包含5种�
   feature/ui-view
 * main
   remotes/origin/HEAD -> origin/main
+  remotes/origin/docs/acceptance
   remotes/origin/docs/feature-proposal
+  remotes/origin/docs/review-a
+  remotes/origin/docs/review-b
+  remotes/origin/feature/build
   remotes/origin/feature/core-engine
+  remotes/origin/feature/player-datasets
+  remotes/origin/feature/tests
+  remotes/origin/feature/ui-view
   remotes/origin/main
