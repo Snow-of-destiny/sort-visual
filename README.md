@@ -248,12 +248,12 @@ ALL TESTS PASSED
 
 - 代码托管：[Snow-of-destiny/sort-visual](https://github.com/Snow-of-destiny/sort-visual)
 - 主干 `main` 始终保持可编译、可运行；
-- 功能分支：`feature/core-engine`（算法核心）、`feature/ui-view`（界面）、`feature/player-datasets`（播放与数据）、`docs/feature-proposal`（文档）；
-- 已完成文档选题 PR（#2）合并；其余功能分支按模块拆分提交，可追溯每个文件的演进；
+- 功能/文档分支共 9 个：`feature/core-engine`（算法核心）、`feature/ui-view`（界面）、`feature/player-datasets`（播放与数据）、`feature/build`（构建）、`feature/tests`（测试）、`docs/feature-proposal`（选题）、`docs/acceptance`（验收）、`docs/review-a` / `docs/review-b`（冲突演练）；
+- 已完成 PR #1（核心算法）与 PR #2（文档选题）合并；其余分支按模块拆分提交，可追溯每个文件的演进；
 - 开发过程中**实际制造并解决了一次合并冲突**（冲突文件：README.md；解决方式：保留双方信息并统一措辞），冲突现场与合并记录（保留两个父提交）见 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
 - 提交信息采用 `type(scope): 摘要` 约定（`feat` / `fix` / `docs` / `test` / `build`）。
 
-> 代码与分支已于 2026-12-26 推送至 GitHub（`main`、9 个分支与 `v1.0` 标签）；PR #2 已合并，其余分支以 Commits / Network 视图作为评审依据。
+> 代码与分支已于 2026-12-26 推送至 GitHub（`main`、9 个本地分支与 `v1.0` 标签）；PR #1/#2 已合并，其余分支以 Commits / Network 视图作为评审依据。
 
 ## 团队成员
 

@@ -16,7 +16,7 @@
 | 分支 | 负责人 | 范围 | 状态 |
 |---|---|---|---|
 | `main` | A 陈林 | 集成、README 统稿 | 持续维护 |
-| `feature/core-engine` | B 原子甲 | 事件录制器、五种排序、统计模块 | 已合并 |
+| `feature/core-engine` | B 原子甲 | 事件录制器、五种排序、统计模块 | 已合并（PR #1） |
 | `feature/player-datasets` | E 张宇航 | 播放状态机、预设/自定义数据 | 已合并 |
 | `feature/ui-view` | C 李承倍 | Win32 窗口、GDI 绘制、交互 | 已合并 |
 | `feature/build` | A 陈林 | MSVC/Make/TCC 构建脚本与仓库配置 | 已合并 |
@@ -138,8 +138,8 @@ git push origin v1.0
 ```
 
 - 仓库地址：<https://github.com/Snow-of-destiny/sort-visual>
-- 推送结果：远端 `main` 与本地一致，9 个分支与 `v1.0` 标签均已存在；
-- PR：#2 `docs/feature-proposal`（文档选题）已合并；
+- 推送结果：远端 `main` 与本地一致，9 个本地分支与 `v1.0` 标签均已存在（远端共 10 个分支）；
+- PR：#1 `feature/core-engine`（核心算法）与 #2 `docs/feature-proposal`（文档选题）均已合并；
 - 若课程要求补充 PR 页面，可从保留的功能分支向 `main` 发起 Review（分支已合并时 GitHub 会提示无差异，此时以 **Commits / Network** 视图作为评审依据），并在 PR 描述中附上本文件的验收记录；
 - 建议为 `main` 开启分支保护：要求至少 1 人 Approve、CI 通过后才能合并。
 
