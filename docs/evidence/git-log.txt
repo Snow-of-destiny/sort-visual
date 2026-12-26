@@ -1,6 +1,8 @@
-=== 说明：本文件为最终交付前的 Git 历史快照，记录至提交 4dcb897（本文件自身的更新提交不在下方列表中） ===
+=== 说明：本文件为最终交付前的 Git 历史快照，记录至提交 ece9d03（本文件自身的更新提交不在下方列表中） ===
 === git log --graph --oneline --all --decorate ===
-* 4dcb897 (HEAD -> main, origin/main, origin/HEAD) fix(ui): 重置保留当前数组并校正交付文档
+* ece9d03 (HEAD -> main, origin/main, origin/HEAD) docs: 如实标注 C/E 协作者权限待办
+* 3c19d39 docs: 刷新最终 Git 历史证据快照
+* 4dcb897 fix(ui): 重置保留当前数组并校正交付文档
 * 0ce4183 docs: 刷新最终 Git 历史证据快照
 * b1f812b build: 修复批处理编码并补充 MSVC 复验记录
 * 4adf035 docs: 更新最终 Git 历史证据快照
@@ -60,6 +62,8 @@
 * 396b484 Initial commit
 
 === 提交明细（最近 30 条） ===
+ece9d03  2026-12-26  杰瑞9116  docs: 如实标注 C/E 协作者权限待办
+3c19d39  2026-12-26  杰瑞9116  docs: 刷新最终 Git 历史证据快照
 4dcb897  2026-12-26  杰瑞9116  fix(ui): 重置保留当前数组并校正交付文档
 0ce4183  2026-12-26  D 贾锐业  docs: 刷新最终 Git 历史证据快照
 b1f812b  2026-12-26  D 贾锐业  build: 修复批处理编码并补充 MSVC 复验记录
@@ -88,8 +92,6 @@ f9c82a0  2026-12-25  杰瑞9116  merge: 播放状态机与数据集（feature/pl
 f35556e  2026-12-25  杰瑞9116  merge: 算法核心事件流模块（feature/core-engine）
 f8ea2a3  2026-12-25  杰瑞9116  refactor(core): 统一事件流+按需快照录制接口，五种算法接入
 6ddfc41  2026-12-25  XiaoYuan-acm  Update sort.c
-145096c  2026-12-25  XiaoYuan-acm  Update recorder.c
-322a986  2026-12-25  XiaoYuan-acm  Update recorder.h
 
 === 分支列表 ===
   docs/acceptance
