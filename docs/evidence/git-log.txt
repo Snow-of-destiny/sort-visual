@@ -1,7 +1,9 @@
-=== 说明：本文件为最终交付前的 Git 历史快照，记录至提交 b1f812b（本文件自身的更新提交不在下方列表中） ===
+=== 说明：本文件为最终交付前的 Git 历史快照，记录至提交 4dcb897（本文件自身的更新提交不在下方列表中） ===
 === git log --graph --oneline --all --decorate ===
-* b1f812b (HEAD -> main) build: 修复批处理编码并补充 MSVC 复验记录
-* 4adf035 (origin/main, origin/HEAD) docs: 更新最终 Git 历史证据快照
+* 4dcb897 (HEAD -> main, origin/main, origin/HEAD) fix(ui): 重置保留当前数组并校正交付文档
+* 0ce4183 docs: 刷新最终 Git 历史证据快照
+* b1f812b build: 修复批处理编码并补充 MSVC 复验记录
+* 4adf035 docs: 更新最终 Git 历史证据快照
 * a20d069 docs: 统一分支数量口径
 * e3dd50c docs: 补全 PR #1/#2 协作记录
 * 7d86d96 docs: 修复工作流自链接并同步最终推送状态
@@ -58,6 +60,8 @@
 * 396b484 Initial commit
 
 === 提交明细（最近 30 条） ===
+4dcb897  2026-12-26  杰瑞9116  fix(ui): 重置保留当前数组并校正交付文档
+0ce4183  2026-12-26  D 贾锐业  docs: 刷新最终 Git 历史证据快照
 b1f812b  2026-12-26  D 贾锐业  build: 修复批处理编码并补充 MSVC 复验记录
 4adf035  2026-12-26  D 贾锐业  docs: 更新最终 Git 历史证据快照
 a20d069  2026-12-26  D 贾锐业  docs: 统一分支数量口径
@@ -86,8 +90,6 @@ f8ea2a3  2026-12-25  杰瑞9116  refactor(core): 统一事件流+按需快照录
 6ddfc41  2026-12-25  XiaoYuan-acm  Update sort.c
 145096c  2026-12-25  XiaoYuan-acm  Update recorder.c
 322a986  2026-12-25  XiaoYuan-acm  Update recorder.h
-9999aec  2026-12-25  XiaoYuan-acm  Add null check in resetMetric function
-9495111  2026-12-25  XiaoYuan-acm  Add move_count to Metric struct
 
 === 分支列表 ===
   docs/acceptance
