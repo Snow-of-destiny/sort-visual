@@ -2,7 +2,7 @@
 
 > 项目：排序算法可视化演示系统（Sort Visualizer）
 >
-> 文档版本：v1.0 · 验收日期：2026-12-25
+> 文档版本：v1.1 · 验收日期：2026-12-25（MSVC 复验补充：2026-12-26）
 >
 > 验收人：D 贾锐业（文档与验收负责人） · 复核：A 陈林
 
@@ -12,12 +12,12 @@
 |---|---|
 | 操作系统 | Windows 11（10.0.26300） |
 | 屏幕 | 2880×1800，200% 缩放（程序已做 DPI 感知，客户区固定 1280×800） |
-| 编译器 | TinyCC 0.9.27（x86_64-win32）本机验收构建 |
-| 目标编译器 | Visual Studio 2022 / MSVC（`build.bat`，课程统一环境） |
+| 编译器 | TinyCC 0.9.27（x86_64-win32）功能验收构建；Visual Studio 2026 / MSVC 19.52.37032（x64）复验构建 |
+| 目标编译器 | Visual Studio 2022 / 2026 / MSVC（`build.bat`，课程统一环境） |
 | 依赖 | 仅 `user32.lib`、`gdi32.lib`，无第三方库 |
 | 仓库 | <https://github.com/Snow-of-destiny/sort-visual> |
 
-> 说明：本机未安装 Visual Studio，验收阶段使用 TinyCC 构建；源码按标准 C11 与 Win32 宽字符 API 编写，未使用编译器扩展，`build.bat` 提供等价的 MSVC 命令。建议答辩前在机房 MSVC 环境按 README 复验一次。
+> 说明：功能验收阶段使用 TinyCC 构建；2026-12-26 已在本机 Visual Studio 2026（MSVC 19.52.37032，x64）按 README 完成 MSVC 复验，`build.bat` 退出码 0，测试 1119/1119 通过，日志见 [evidence/msvc-build.txt](evidence/msvc-build.txt)。
 
 ## 二、构建与自动化测试
 
@@ -48,6 +48,25 @@ ALL TESTS PASSED
 | 计数口径 | 冒泡有序比较 n−1；插入有序移动 n−1；快速全相同比较 > 0；归并/插入移动计数 | 通过 |
 | 录制器 | 快照与事件下标一致、截断保护、释放后无泄漏 | 通过 |
 | 自定义输入 | 中英文逗号/分号/空格分隔、非法字符、0/1000、超 200 个 | 通过（错误码 1–4） |
+
+### 2.3 MSVC 复验构建（2026-12-26）
+
+在 Visual Studio 2026 Developer Command Prompt（x64）中执行 `build.bat`：
+
+```text
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64
+[1/2] Building application ...
+[2/2] Building tests ...
+Build complete:
+  app:  build\sort_visual.exe
+  test: build\test_sort.exe
+=== build exit code: 0 ===
+```
+
+- `build\sort_visual.exe`：175,616 字节；`build\test_sort.exe`：170,496 字节；
+- `build\test_sort.exe` 输出 `PASS: 1119   FAIL: 0`，退出码 0；
+- 仅有 MSVC 对 `_snwprintf` / `wcsncpy` 等传统 C 运行时函数的 C4996 安全告警，不阻断构建，不影响运行；
+- 完整日志见 [evidence/msvc-build.txt](evidence/msvc-build.txt)。
 
 ## 三、功能验收矩阵
 
@@ -124,7 +143,7 @@ ALL TESTS PASSED
 ## 八、结论
 
 - 功能需求 F-01 至 F-18 **全部通过**；
-- 自动化测试 **1119 条断言全部通过**；
+- 自动化测试 **1119 条断言全部通过**（TinyCC 与 MSVC 两套构建均通过）；
 - 边界与异常场景未发现崩溃、越界或数据损坏；
 - 未发现 GDI/USER 资源泄漏；
 - 文档（README、设计文档、AI Prompts Log、本报告）与截图齐全，Markdown 结构规范。
@@ -138,7 +157,11 @@ ALL TESTS PASSED
 
 ## 九、遗留事项与后续动作
 
-已完成：2026-12-26 将 `main`、8 个本地功能/文档分支与 `v1.0` 标签推送至 GitHub；PR #1/#2 已合并，冲突解决记录见 `docs/Git_Workflow.md` 与 `docs/evidence/merge_conflict.txt`。
+已完成：
 
-1. 在机房 **MSVC 2022** 环境按 README 复验一次构建（本机使用 TinyCC 完成功能验收）；
-2. 答辩前用 `--demo` 模式检查投影分辨率下的显示效果。
+- 2026-12-26 将 `main`、8 个本地功能/文档分支与 `v1.0` 标签推送至 GitHub；PR #1/#2 已合并，冲突解决记录见 `docs/Git_Workflow.md` 与 `docs/evidence/merge_conflict.txt`；
+- 2026-12-26 完成 **MSVC 复验**：Visual Studio 2026 / MSVC 19.52.37032（x64），`build.bat` 退出码 0，`test_sort.exe` 1119/1119 通过，日志见 `docs/evidence/msvc-build.txt`。
+
+待完成：
+
+1. 答辩前用 `--demo` 模式检查投影分辨率下的显示效果。

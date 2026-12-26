@@ -1,15 +1,15 @@
 @echo off
 rem ============================================================
-rem  备用构建脚本：TinyCC (x86_64-win32-tcc)
-rem  适用于未安装 Visual Studio、只需快速验证界面的场景。
-rem  前提：tcc.exe 已加入 PATH（或修改下方 TCC 变量）。
+rem  Fallback build script: TinyCC (x86_64-win32-tcc)
+rem  For machines without Visual Studio; quick UI verification.
+rem  Requires tcc.exe in PATH (or edit the TCC variable below).
 rem ============================================================
 setlocal
 set TCC=tcc
 
 where %TCC% >nul 2>nul
 if errorlevel 1 (
-    echo [ERROR] 未找到 tcc.exe，请安装 TinyCC 并加入 PATH。
+    echo [ERROR] tcc.exe not found. Install TinyCC and add it to PATH.
     exit /b 1
 )
 
@@ -22,5 +22,5 @@ if errorlevel 1 exit /b 1
     core\sort.c core\recorder.c core\metrics.c
 if errorlevel 1 exit /b 1
 
-echo 构建完成：sort_visual.exe / test_sort.exe
+echo Build complete: sort_visual.exe / test_sort.exe
 endlocal

@@ -241,7 +241,7 @@ typedef struct {
 **预期编译命令（以最终源码为准）：**
 
 ```bat
-:: 在 “x64 Native Tools Command Prompt for VS 2022” 中执行
+:: 在 “x64 Native Tools Command Prompt for VS 2022 / 2026” 中执行
 cl /utf-8 /DUNICODE /D_UNICODE /W3 /O2 main.c ^
    ui\window.c ui\render.c ^
    core\sort.c core\recorder.c core\metrics.c ^

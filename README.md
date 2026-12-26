@@ -76,14 +76,14 @@
 
 - Windows 10 / 11（x64）
 - 以下任一工具链：
-  - **Visual Studio 2022**（MSVC + Windows SDK，推荐，课程统一环境）
+  - **Visual Studio 2022 / 2026**（MSVC + Windows SDK，推荐，课程统一环境）
   - MinGW-w64 gcc（`make` 构建，可选）
   - TinyCC 0.9.27 x86_64（无 MSVC 时的轻量备选，见 `build_tcc.bat`）
 - 无任何第三方运行库；程序只链接 `user32.lib`、`gdi32.lib`
 
 ### 方式一：MSVC 一键构建（推荐）
 
-打开 **“x64 Native Tools Command Prompt for VS 2022”**，进入仓库根目录：
+打开 **“x64 Native Tools Command Prompt for VS 2022 / 2026”**，进入仓库根目录：
 
 ```bat
 build.bat
@@ -95,6 +95,8 @@ build.bat
 build\sort_visual.exe   :: 主程序
 build\test_sort.exe     :: 算法与数据模块测试
 ```
+
+> 已在 Visual Studio 2026 / MSVC 19.52.37032（x64）复验：`build.bat` 退出码 0，`build\test_sort.exe` 输出 `PASS: 1119   FAIL: 0`，日志见 [docs/evidence/msvc-build.txt](docs/evidence/msvc-build.txt)。
 
 等价的单条命令（与设计文档一致）：
 
