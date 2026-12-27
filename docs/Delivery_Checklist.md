@@ -8,7 +8,7 @@
 
 | 序号 | 交付物 | 要求 | 仓库位置 | 状态 |
 |---|---|---|---|---|
-| 1 | 代码仓库 | 完整源码、提交历史、分支与 PR | <https://github.com/Snow-of-destiny/sort-visual> | 已推送（main、10 个功能/文档分支、v1.0 标签；远端共 11 个分支，含 `feature/core-hardening`） |
+| 1 | 代码仓库 | 完整源码、提交历史、分支与 PR | <https://github.com/Snow-of-destiny/sort-visual> | 已推送；最终保留 `main` 与 `v1.0` 标签；10 个已合并的旧功能/文档分支已清理，分支快照见 [docs/evidence/branches_final_2026-12-27.txt](evidence/branches_final_2026-12-27.txt)，PR #1/#2/#3 记录保留 |
 | 2 | 需求与设计文档 | Markdown，多级标题、列表、加粗、图片、表格 | [Project_Requirements_and_Design.md](../Project_Requirements_and_Design.md) | 完成 |
 | 3 | AI 提示词日志 | 3 次代表性交互：提示词、AI 输出、人工修改 | [AI_Prompts_Log.md](../AI_Prompts_Log.md) | 完成 |
 | 4 | 完整源代码 | 可编译运行，含构建脚本 | `main.c` `core/` `ui/` `datasets.*` `player.*` `build.bat` `Makefile` | 完成 |
@@ -56,7 +56,7 @@
 | 课程要求 | 对应材料 | 状态 |
 |---|---|---|
 | 组建 4–6 人团队，初始化 `README.md`、`.gitignore` 并添加成员 | 5 人分工表；仓库根目录含 README 与 .gitignore；A/B/D 有提交身份 | 基本完成：GitHub 已向 C（`bei-1441`）与 E（`youmos0`）发出协作者邀请，当前等待两人接受；其余项完成 |
-| 成员克隆仓库并创建功能分支 | 远端 10 个分支：`main` + 8 个功能/文档分支 + `docs/feature-proposal` | 完成 |
+| 成员克隆仓库并创建功能分支 | 开发期远端共 11 个分支（`main` + 10 个功能/文档分支）；全部合并后已清理旧分支，清理前快照见 [docs/evidence/branches_final_2026-12-27.txt](evidence/branches_final_2026-12-27.txt) | 完成 |
 | 设计文档包含多级标题、列表、加粗、图片、分工表格 | 设计文档含 3 张图、5 人分工表、FR/接口/验收章节 | 完成 |
 | 提交、推送、发起 PR、Code Review | 完整提交历史、PR #1/#2/#3、合并与评审记录 | 完成（PR #3 由 `Snow-of-destiny` 审核批准并合并；其余早期分支本地合并） |
 | 选题审核与教师意见响应 | 设计文档第八节审核记录表 | 已完成：教师反馈“可以”（通过），2026-12-27 由 A 补记 |
@@ -65,7 +65,7 @@
 | 功能分支并行开发 | `feature/*` 与 `docs/*` 的提交与合并拓扑 | 完成 |
 | 人为制造并解决一次合并冲突 | README 冲突现场、解决说明、保留两个父提交 | 完成 |
 | README 含安装运行、高清截图、贡献者、许可证 | README + 6 张截图 + 5 人表 + MIT | 完成 |
-| 课堂演示与 Git / Vibe Coding 心得 | [Demo_Script.md](Demo_Script.md)、README 协作记录 | 完成 |
+| 演示脚本与 Git / Vibe Coding 心得 | [Demo_Script.md](Demo_Script.md)、README 协作记录 | 完成 |
 | 最终提交仓库链接、设计文档、AI 日志、源码、README | 本清单第一节 | 完成 |
 
 > 说明：选题审核反馈为教师给出的“可以（通过）”，已由 A 于 2026-12-27 据实补记；除此之外的课程要求均有仓库内材料对应。
@@ -80,5 +80,5 @@
 - [x] 设计文档版本号、日期、成员姓名已更新；
 - [x] 压缩包不包含临时文件、调试日志与旧截图；
 - [x] MSVC 复验完成：PR #3 前 `VS 2026 / MSVC 19.52.37032 x64`（2026-12-26，`build.bat` 退出码 0，1119/1119，见 `docs/evidence/msvc-build.txt`）；PR #3 合并后最终 `MSVC 19.44.35230 x64`（2026-12-27，`build.bat` 退出码 0，1157/1157，见 `docs/evidence/final-msvc-build-2026-12-27.txt`）；
-- [x] GitHub 推送完成（main、8 个本地功能/文档分支、v1.0 标签均已同步；远端共 10 个分支）；
+- [x] GitHub 推送完成；10 个已合并的旧功能/文档分支已清理，远端最终保留 `main` 与 `v1.0` 标签，清理前分支快照有留存；
 - [x] PR 页面（PR #1/#2/#3 已合并；PR #3 经 `Snow-of-destiny` 审核批准；其余早期分支采用本地合并记录，未单独创建 PR）。

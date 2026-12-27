@@ -108,7 +108,7 @@ $ git diff README.md
 3. 删除冲突标记，`git add README.md`；
 4. 本地重新检查 Markdown 链接与渲染，确认无其他冲突文件；
 5. `git commit` 生成合并提交（两个父提交：`main` 与 `docs/review-b`）；
-6. 记录冲突现场到 `docs/evidence/merge_conflict.txt`，供答辩展示。
+6. 记录冲突现场到 `docs/evidence/merge_conflict.txt`，供验收与存档。
 
 最终文本：
 
@@ -143,10 +143,9 @@ git push origin v1.0
 ```
 
 - 仓库地址：<https://github.com/Snow-of-destiny/sort-visual>
-- 推送结果：远端 `main` 与本地一致，8 个本地功能/文档分支与 `v1.0` 标签均已存在（远端共 10 个分支）；
+- 截至 2026-12-26 推送后：远端 `main` 与本地一致，8 个本地功能/文档分支与 `v1.0` 标签均已存在（当时远端共 10 个分支）；
 - PR：#1 `feature/core-engine`（核心算法）与 #2 `docs/feature-proposal`（文档选题）均已合并；
-- 若课程要求补充 PR 页面，可从保留的功能分支向 `main` 发起 Review（分支已合并时 GitHub 会提示无差异，此时以 **Commits / Network** 视图作为评审依据），并在 PR 描述中附上本文件的验收记录；
-- 建议为 `main` 开启分支保护：要求至少 1 人 Approve、CI 通过后才能合并。
+- 2026-12-27 合并收尾：PR #3（`feature/core-hardening`）已审核并合并；确认全部 10 个功能/文档分支均为 `main` 的祖先且提交已保留在 `main` 历史后，从远端与本地副本删除了这 10 个旧分支，保留 `main` 与 `v1.0` 标签。清理前的分支与末次提交快照见 [evidence/branches_final_2026-12-27.txt](evidence/branches_final_2026-12-27.txt)。
 
 ## 六、评审记录（摘录）
 
@@ -166,5 +165,5 @@ git add <files> && git commit    # 小步提交
 git fetch origin && git rebase origin/main   # 合并前同步
 git switch main && git merge --no-ff feature/xxx
 git log --graph --oneline --all --decorate
-git tag -a v1.0 -m "课程答辩版本"
+git tag -a v1.0 -m "课程提交版本"
 ```
