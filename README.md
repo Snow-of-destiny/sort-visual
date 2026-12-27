@@ -259,7 +259,7 @@ ALL TESTS PASSED
 - 开发过程中**实际制造并解决了一次合并冲突**（冲突文件：README.md；解决方式：保留双方信息并统一措辞），冲突现场与合并记录（保留两个父提交）见 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
 - 提交信息采用 `type(scope): 摘要` 约定（`feat` / `fix` / `docs` / `test` / `build`）。
 
-> 代码与分支已推送至 GitHub（`main`、功能/文档分支与 `v1.0` 标签）；最终 main 为 `34d2bdd`（PR #3 合并提交），PR #1/#2/#3 已合并。GitHub 管理访问页显示 C（`bei-1441`）与 E（`youmos0`）的协作者邀请处于待接受状态（截至 2026-12-27）；其余早期分支以 Commits / Network 视图作为评审依据。
+> 代码与分支已推送至 GitHub（`main`、功能/文档分支与 `v1.0` 标签）；最终 `main` 为 `d75272b`（代码合并点 `34d2bdd`，其后仅同步文档），PR #1/#2/#3 已合并。GitHub 管理访问页显示 C（`bei-1441`）与 E（`youmos0`）的协作者邀请处于待接受状态（截至 2026-12-27）；其余早期分支以 Commits / Network 视图作为评审依据。
 
 ## 团队成员
 
