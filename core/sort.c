@@ -242,74 +242,82 @@ static void quickRec(int* arr, int left, int right, StepRecord* rec, Metric* met
     int j;
     int p;
 
-    if (left > right) {
-        return;
+    while (left < right) {
+        mid = left + (right - left) / 2;
+        pivotValue = arr[mid];
+
+        if (mid != right) {
+            int a = arr[mid];
+
+            swapValue(&arr[mid], &arr[right]);
+            met->swap_count++;
+            met->move_count += 2;
+            takeShot(rec, arr);
+            emit(rec, EV_SWAP, mid, right, a, -1,
+                 L"选取中间元素 a[%d]=%d 为基准，移到区间末尾", mid, a);
+        }
+
+        emit(rec, EV_PIVOT, right, -1, pivotValue, right,
+             L"以 a[%d]=%d 作为基准值 pivot", right, pivotValue);
+
+        i = left - 1;
+        for (j = left; j < right; j++) {
+            met->cmp_count++;
+            emit(rec, EV_COMPARE, j, right, arr[j], -1,
+                 L"比较 a[%d]=%d 与基准值 %d", j, arr[j], pivotValue);
+
+            if (arr[j] < pivotValue) {
+                i++;
+                if (i != j) {
+                    int a = arr[i];
+                    int b = arr[j];
+
+                    swapValue(&arr[i], &arr[j]);
+                    met->swap_count++;
+                    met->move_count += 2;
+                    takeShot(rec, arr);
+                    emit(rec, EV_SWAP, i, j, a, -1,
+                         L"%d 小于基准值，交换 a[%d]=%d 与 a[%d]=%d", b, i, a, j, b);
+                }
+            }
+        }
+
+        if (i + 1 != right) {
+            int a = arr[i + 1];
+            int b = arr[right];
+
+            swapValue(&arr[i + 1], &arr[right]);
+            met->swap_count++;
+            met->move_count += 2;
+            takeShot(rec, arr);
+            emit(rec, EV_SWAP, i + 1, right, a, -1,
+                 L"基准值归位，交换 a[%d]=%d 与 a[%d]=%d", i + 1, a, right, b);
+        }
+
+        p = i + 1;
+        emit(rec, EV_MARK_SORTED, p, p, arr[p], -1,
+             L"基准值 a[%d]=%d 已就位，左小右大", p, arr[p]);
+
+        /*
+         * 只对较小的一侧递归，较大的一侧继续用循环处理。
+         * 左右规模相近（左侧至多比右侧多 1 个）时仍先处理左侧，
+         * 保持常见演示的事件顺序；其余情况先处理较小侧。
+         * 这样最坏情况下递归栈深度也为 O(log n)，不会被全相同或
+         * 极端偏斜的输入拖到 O(n) 层而耗尽栈空间。
+         */
+        if (p - left <= right - p + 1) {
+            quickRec(arr, left, p - 1, rec, met);
+            left = p + 1;
+        } else {
+            quickRec(arr, p + 1, right, rec, met);
+            right = p - 1;
+        }
     }
 
     if (left == right) {
         emit(rec, EV_MARK_SORTED, left, left, arr[left], -1,
              L"区间只剩一个元素，a[%d]=%d 已就位", left, arr[left]);
-        return;
     }
-
-    mid = left + (right - left) / 2;
-    pivotValue = arr[mid];
-
-    if (mid != right) {
-        int a = arr[mid];
-        int b = arr[right];
-
-        swapValue(&arr[mid], &arr[right]);
-        met->swap_count++;
-        met->move_count += 2;
-        takeShot(rec, arr);
-        emit(rec, EV_SWAP, mid, right, a, -1,
-             L"选取中间元素 a[%d]=%d 为基准，移到区间末尾", mid, a);
-    }
-
-    emit(rec, EV_PIVOT, right, -1, pivotValue, right,
-         L"以 a[%d]=%d 作为基准值 pivot", right, pivotValue);
-
-    i = left - 1;
-    for (j = left; j < right; j++) {
-        met->cmp_count++;
-        emit(rec, EV_COMPARE, j, right, arr[j], -1,
-             L"比较 a[%d]=%d 与基准值 %d", j, arr[j], pivotValue);
-
-        if (arr[j] < pivotValue) {
-            i++;
-            if (i != j) {
-                int a = arr[i];
-                int b = arr[j];
-
-                swapValue(&arr[i], &arr[j]);
-                met->swap_count++;
-                met->move_count += 2;
-                takeShot(rec, arr);
-                emit(rec, EV_SWAP, i, j, a, -1,
-                     L"%d 小于基准值，交换 a[%d]=%d 与 a[%d]=%d", b, i, a, j, b);
-            }
-        }
-    }
-
-    if (i + 1 != right) {
-        int a = arr[i + 1];
-        int b = arr[right];
-
-        swapValue(&arr[i + 1], &arr[right]);
-        met->swap_count++;
-        met->move_count += 2;
-        takeShot(rec, arr);
-        emit(rec, EV_SWAP, i + 1, right, a, -1,
-             L"基准值归位，交换 a[%d]=%d 与 a[%d]=%d", i + 1, a, right, b);
-    }
-
-    p = i + 1;
-    emit(rec, EV_MARK_SORTED, p, p, arr[p], -1,
-         L"基准值 a[%d]=%d 已就位，左小右大", p, arr[p]);
-
-    quickRec(arr, left, p - 1, rec, met);
-    quickRec(arr, p + 1, right, rec, met);
 }
 
 void quickSort(int* arr, int n, StepRecord* rec, Metric* met)

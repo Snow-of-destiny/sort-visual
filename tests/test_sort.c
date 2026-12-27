@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+#include <limits.h>
 
 #include "../core/sort.h"
 #include "../core/recorder.h"
@@ -287,6 +288,156 @@ static void testDatasets(void)
     }
 }
 
+static int snapshotsFollowEvents(SortFn fn, const int* src, int n)
+{
+    int a[64];
+    int exp[64];
+    Metric met;
+    StepRecord* rec;
+    const int* prev = 0;
+    const int* cur;
+    const StepEvent* e;
+    int i;
+    int ok = 1;
+
+    memcpy(a, src, (size_t)n * sizeof(int));
+    rec = recCreate(n);
+    if (rec == 0) {
+        return 0;
+    }
+
+    fn(a, n, rec, &met);
+    for (i = 0; i < rec->event_cnt && ok; i++) {
+        e = &rec->events[i];
+        cur = recSnapshotAt(rec, i);
+        if (cur == 0) {
+            ok = 0;
+            break;
+        }
+
+        if (i == 0) {
+            if (e->kind != EV_INIT ||
+                memcmp(cur, src, (size_t)n * sizeof(int)) != 0) {
+                ok = 0;
+            }
+        } else if (prev != 0) {
+            memcpy(exp, prev, (size_t)n * sizeof(int));
+            if (e->kind == EV_SWAP) {
+                if (e->i < 0 || e->i >= n || e->j < 0 || e->j >= n) {
+                    ok = 0;
+                } else {
+                    int t = exp[e->i];
+                    exp[e->i] = exp[e->j];
+                    exp[e->j] = t;
+                }
+            } else if (e->kind == EV_OVERWRITE) {
+                if (e->i < 0 || e->i >= n || cur[e->i] != e->value) {
+                    ok = 0;
+                } else {
+                    exp[e->i] = e->value;
+                }
+            }
+            if (ok && memcmp(exp, cur, (size_t)n * sizeof(int)) != 0) {
+                ok = 0;
+            }
+        }
+        prev = cur;
+    }
+
+    recFree(rec);
+    return ok;
+}
+
+static void testCoreHardening(void)
+{
+    static SortFn fns[5] = {bubbleSort, selectSort, insertSort, quickSort, mergeSort};
+    static const char* names[5] = {"bubble", "select", "insert", "quick", "merge"};
+    int sample[12] = {7, -2, 9, 7, 0, 4, -2, 11, 3, 7, 5, 1};
+    int extremes[12] = {INT_MIN, INT_MAX, -1, 0, 1, INT_MIN,
+                        INT_MAX, 42, -42, 0, 1, -1};
+    int a[12];
+    int b[12];
+    int ref[12];
+    int i;
+    int k;
+    char label[128];
+    Metric met;
+    Metric met2;
+    StepRecord* rec;
+    int all[256];
+
+    for (k = 0; k < 5; k++) {
+        _snprintf(label, sizeof(label) - 1,
+                  "%s snapshots follow EV_SWAP/EV_OVERWRITE transitions", names[k]);
+        label[sizeof(label) - 1] = 0;
+        check(snapshotsFollowEvents(fns[k], sample, 12), label);
+    }
+
+    for (k = 0; k < 5; k++) {
+        memcpy(a, extremes, sizeof(a));
+        memcpy(ref, extremes, sizeof(ref));
+        qsort(ref, 12, sizeof(int), cmpIntAsc);
+        rec = recCreate(12);
+        fns[k](a, 12, rec, &met);
+
+        _snprintf(label, sizeof(label) - 1, "%s INT_MIN/INT_MAX sorted", names[k]);
+        label[sizeof(label) - 1] = 0;
+        check(memcmp(a, ref, sizeof(a)) == 0, label);
+
+        _snprintf(label, sizeof(label) - 1, "%s extremes metrics match events", names[k]);
+        label[sizeof(label) - 1] = 0;
+        {
+            int c;
+            int s;
+            int w;
+            scanMetric(rec, &c, &s, &w);
+            check(c == met.cmp_count && s == met.swap_count && w == met.move_count, label);
+        }
+        recFree(rec);
+
+        memcpy(b, extremes, sizeof(b));
+        fns[k](b, 12, 0, &met2);
+        _snprintf(label, sizeof(label) - 1, "%s extremes no-record sorted", names[k]);
+        label[sizeof(label) - 1] = 0;
+        check(memcmp(b, ref, sizeof(b)) == 0, label);
+        _snprintf(label, sizeof(label) - 1, "%s record flag does not change metrics", names[k]);
+        label[sizeof(label) - 1] = 0;
+        check(met2.cmp_count == met.cmp_count &&
+              met2.swap_count == met.swap_count &&
+              met2.move_count == met.move_count, label);
+    }
+
+    /* 记录器边界与截断：真实走到 20 万事件上限后再追加一次。 */
+    check(recCreate(-1) == 0, "recCreate negative rejected");
+    check(recCreate(REC_MAX_ITEMS + 1) == 0, "recCreate over max rejected");
+    rec = recCreate(REC_MAX_ITEMS);
+    check(rec != 0, "recCreate max accepted");
+    recFree(rec);
+
+    check(recSnapshot(0, sample) == -1, "recSnapshot NULL rec");
+    recEvent(0, EV_COMPARE, 0, 1, 0, -1, L"x");
+    check(recIsTruncated(0) == 0, "recEvent NULL rec is harmless");
+
+    rec = recCreate(4);
+    check(recSnapshot(rec, sample) == 0, "recorder initial snapshot");
+    for (i = 0; i < REC_MAX_EVENTS + 5; i++) {
+        recEvent(rec, EV_COMPARE, 0, 1, 0, -1, L"x");
+    }
+    check(recIsTruncated(rec) == 1, "recorder truncated at event limit");
+    check(rec->event_cnt == REC_MAX_EVENTS, "recorder event count capped");
+    check(recSnapshot(rec, sample) == rec->snap_cnt - 1,
+          "recorder reuses last snapshot after truncation");
+    recFree(rec);
+
+    /* 全相同数组是快排最坏划分：固定检验统计口径，并确保不栈溢出。 */
+    for (i = 0; i < 256; i++) all[i] = 42;
+    quickSort(all, 256, 0, &met);
+    check(isSortedArray(all, 256), "quick n=256 all-equal sorted");
+    check(met.cmp_count == 256 * 255 / 2, "quick n=256 all-equal comparisons");
+    check(met.swap_count == 2 * (256 - 1), "quick n=256 all-equal swaps");
+    check(met.move_count == 4 * (256 - 1), "quick n=256 all-equal moves");
+}
+
 int main(void)
 {
     static SortFn fns[5] = {bubbleSort, selectSort, insertSort, quickSort, mergeSort};
@@ -312,6 +463,7 @@ int main(void)
     testSpecific();
     testRecorder();
     testDatasets();
+    testCoreHardening();
 
     printf("\nPASS: %d   FAIL: %d\n", g_pass, g_fail);
     if (g_fail == 0) {
