@@ -17,6 +17,7 @@
 |---|---|---|---|
 | `main` | A 陈林 | 集成、README 统稿 | 持续维护 |
 | `feature/core-engine` | B 原子甲 | 事件录制器、五种排序、统计模块 | 已合并（PR #1） |
+| `feature/core-hardening` | B 原子甲（提交）/ A 陈林（审核） | 快速排序递归与录制器快照上限加固、边界测试 | 已合并（PR #3，2026-12-27） |
 | `feature/player-datasets` | E 张宇航 | 播放状态机、预设/自定义数据 | 已合并 |
 | `feature/ui-view` | C 李承倍 | Win32 窗口、GDI 绘制、交互 | 已合并 |
 | `feature/build` | A 陈林 | MSVC/Make/TCC 构建脚本与仓库配置 | 已合并 |
@@ -53,6 +54,8 @@ docs: 补充验收报告与运行截图
 ## 三、提交序列（主干视角）
 
 ```text
+* Merge pull request #3 from .../feature/core-hardening   (34d2bdd, 2026-12-27)
+* fix(core): 加固快速排序递归与录制器快照上限并补充边界测试   (420abf3)
 * merge: 解决 README 协作记录描述的合并冲突        (docs/review-b)
 * merge: 补充 Git 协作记录（docs/review-a）
 * merge: 文档定稿与验收材料                        (docs/acceptance)

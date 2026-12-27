@@ -2,9 +2,9 @@
 
 > 项目：排序算法可视化演示系统（Sort Visualizer）
 >
-> 文档版本：v1.1 · 验收日期：2026-12-25（MSVC 复验与重建复核：2026-12-26）
+> 文档版本：v1.2 · 验收日期：2026-12-25（MSVC 复验与重建复核：2026-12-26；PR #3 合并后最终复验：2026-12-27）
 >
-> 验收人：D 贾锐业（文档与验收负责人） · 复核：A 陈林
+> 验收人：D 贾锐业（文档与验收负责人） · 复核：A 陈林 · 最终复验：A 陈林（Snow-of-destiny）
 
 ## 一、验收环境
 
@@ -17,7 +17,7 @@
 | 依赖 | 仅 `user32.lib`、`gdi32.lib`，无第三方库 |
 | 仓库 | <https://github.com/Snow-of-destiny/sort-visual> |
 
-> 说明：功能验收阶段使用 TinyCC 构建；2026-12-26 已在本机 Visual Studio 2026（MSVC 19.52.37032，x64）按 README 完成 MSVC 复验，`build.bat` 退出码 0，测试 1119/1119 通过，日志见 [evidence/msvc-build.txt](evidence/msvc-build.txt)。
+> 说明：功能验收阶段使用 TinyCC 构建；2026-12-26 已在本机 Visual Studio 2026（MSVC 19.52.37032，x64）按 README 完成 MSVC 复验，`build.bat` 退出码 0，测试 1119/1119 通过，日志见 [evidence/msvc-build.txt](evidence/msvc-build.txt)。**PR #3 合并后的最终复验（2026-12-27，main `34d2bdd`）**：MSVC 19.44.35230（x64），`build.bat` 退出码 0，测试 **1157/1157** 通过，日志见 [evidence/final-msvc-build-2026-12-27.txt](evidence/final-msvc-build-2026-12-27.txt)。
 
 ## 二、构建与自动化测试
 
@@ -67,6 +67,14 @@ Build complete:
 - `build\test_sort.exe` 输出 `PASS: 1119   FAIL: 0`，退出码 0；
 - 仅有 MSVC 对 `_snwprintf` / `wcsncpy` 等传统 C 运行时函数的 C4996 安全告警，不阻断构建，不影响运行；
 - 完整日志见 [evidence/msvc-build.txt](evidence/msvc-build.txt)。
+
+### 2.4 PR #3 合并后的最终复验（2026-12-27）
+
+- 合并状态：PR #3 `fix(core): 加固快速排序递归与录制器快照上限并补充边界测试` 经 `Snow-of-destiny` 审核批准，已合并至 `main`，合并提交 `34d2bdd`；提交 `420abf3` 包含算法与测试修订；
+- 复验环境：Visual Studio 2022 Community 的 MSVC 19.44.35230（x64）；
+- 复验结果：按仓库根目录 `build.bat` 构建，应用与测试程序均编译通过，`build.bat` 退出码 0；`build\test_sort.exe` 输出 `PASS: 1157   FAIL: 0`、`ALL TESTS PASSED`；
+- 最终断言数由 PR #3 前的 1119 条增至 1157 条，新增快速排序极端输入与录制器快照上限等边界测试；
+- 证据：[evidence/final-msvc-build-2026-12-27.txt](evidence/final-msvc-build-2026-12-27.txt)。
 
 ## 三、功能验收矩阵
 
@@ -143,7 +151,7 @@ Build complete:
 ## 八、结论
 
 - 功能需求 F-01 至 F-18 **全部通过**；
-- 自动化测试 **1119 条断言全部通过**（TinyCC 与 MSVC 两套构建均通过）；
+- 自动化测试 **当前最终 main 版本 1157 条断言全部通过**（PR #3 合并后由 MSVC 19.44.35230 x64 复验；PR #3 前的基线为 1119 条，TinyCC 与 MSVC 复验均通过，详见 2.2–2.4）；
 - 边界与异常场景未发现崩溃、越界或数据损坏；
 - 未发现 GDI/USER 资源泄漏；
 - 文档（README、设计文档、AI Prompts Log、本报告）与截图齐全，Markdown 结构规范。
@@ -162,6 +170,7 @@ Build complete:
 - 2026-12-26 将 `main`、8 个本地功能/文档分支与 `v1.0` 标签推送至 GitHub；PR #1/#2 已合并，冲突解决记录见 `docs/Git_Workflow.md` 与 `docs/evidence/merge_conflict.txt`；
 - 2026-12-26 完成 **MSVC 复验**：Visual Studio 2026 / MSVC 19.52.37032（x64），`build.bat` 退出码 0，`test_sort.exe` 1119/1119 通过，日志见 `docs/evidence/msvc-build.txt`。
 - 2026-12-26 重建复核：`build.bat` 再次通过，`test_sort.exe` 1119/1119；修正“载入 / 重置”在输入框为空时保留当前数组并回到第 1 步，截图比对重置前后图表区域像素一致。
+- 2026-12-27 **PR #3 合并后的最终复验**：PR #3 经 A（`Snow-of-destiny`）批准后合并，main 合并提交 `34d2bdd`；MSVC 19.44.35230 x64 下 `build.bat` 退出码 0，`test_sort.exe` 1157/1157 通过，日志见 `docs/evidence/final-msvc-build-2026-12-27.txt`。
 
 待完成：
 
