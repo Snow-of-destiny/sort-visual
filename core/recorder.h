@@ -7,6 +7,8 @@
 #define REC_MAX_ITEMS 256
 /* 单次排序最多录制的事件数：超出后停止录制，避免内存无上限增长 */
 #define REC_MAX_EVENTS 200000
+/* 事件停止后仍保留最后一份快照，因此快照数上限最多比事件数多 1 */
+#define REC_MAX_SNAPSHOTS (REC_MAX_EVENTS + 1)
 
 /* 一次可观察的排序动作 */
 typedef enum {

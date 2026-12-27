@@ -97,6 +97,8 @@ build\test_sort.exe     :: 算法与数据模块测试
 ```
 
 > 已在 Visual Studio 2026 / MSVC 19.52.37032（x64）复验：`build.bat` 退出码 0，`build\test_sort.exe` 输出 `PASS: 1119   FAIL: 0`，日志见 [docs/evidence/msvc-build.txt](docs/evidence/msvc-build.txt)。
+>
+> 2026-12-27 核心加固后已用 MSVC 19.44.35230（x64）复验：`build.bat` 退出码 0，`build\test_sort.exe` 输出 `PASS: 1157   FAIL: 0`。
 
 等价的单条命令（与设计文档一致）：
 
@@ -171,7 +173,7 @@ sort-visual/
 │  ├─ render.c/.h            # 全部 GDI 绘制（双缓冲）
 │  ├─ app.h                  # 应用状态与控件 ID
 │  └─ style.h                # 颜色与字体规范
-├─ tests/test_sort.c         # 算法/录制/数据集测试（1119 条断言）
+├─ tests/test_sort.c         # 算法/录制/数据集测试（1157 条断言）
 ├─ tools/                    # 截图与 UI 冒烟测试脚本（PowerShell）
 ├─ docs/                     # 设计文档配图、验收报告、Git 说明
 ├─ build.bat                 # MSVC 一键构建
@@ -216,12 +218,14 @@ build\test_sort.exe
 - n=200 的边界用例；
 - 统计口径专项：冒泡有序数组比较 n−1 次、插入有序数组移动 n−1 次、快速排序全相同数组比较次数大于 0、归并与插入的移动计数；
 - 录制器快照/事件一致性、截断保护；
+- 每步快照与 `EV_SWAP`/`EV_OVERWRITE` 事件的转移一致性、`INT_MIN`/`INT_MAX` 极值、`recCreate`/`recSnapshot` 边界与 20 万事件上限的真实截断测试；
+- 快速排序 n=256 全相同最坏输入的正确性与比较/交换/移动计数校验；
 - 自定义输入解析：中英文分隔符、非法字符、越界、超量等错误码。
 
 最近一次运行结果：
 
 ```text
-PASS: 1119   FAIL: 0
+PASS: 1157   FAIL: 0
 ALL TESTS PASSED
 ```
 

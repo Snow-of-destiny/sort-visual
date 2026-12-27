@@ -41,6 +41,13 @@ static int growSnaps(StepRecord* rec)
     }
 
     newCap = rec->snap_cap * 2;
+    if (newCap > REC_MAX_SNAPSHOTS) {
+        newCap = REC_MAX_SNAPSHOTS;
+    }
+    if (newCap <= rec->snap_cap) {
+        return 0;
+    }
+
     p = (int**)realloc(rec->snaps, (size_t)newCap * sizeof(int*));
     if (p == 0) {
         return 0;
