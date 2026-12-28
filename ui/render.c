@@ -241,11 +241,14 @@ static const wchar_t* statusText(const App* app)
     if (app->rec == 0 || app->player.total <= 0) {
         return L"未载入";
     }
+    if (app->rec->failed) {
+        return L"排序中止";
+    }
     if (app->player.playing) {
         return L"自动播放中";
     }
     if (playerAtEnd(&app->player)) {
-        return L"已完成";
+        return app->rec->truncated ? L"录制已截断" : L"已完成";
     }
     if (app->player.cur <= 0) {
         return L"待播放";

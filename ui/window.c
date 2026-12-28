@@ -94,8 +94,10 @@ static void computeState(App* app)
                 app->pivotIndex = -1;
             }
         } else if (e->kind == EV_DONE) {
-            for (k = 0; k < app->n; k++) {
-                app->sorted[k] = 1;
+            if (!app->rec->failed) {
+                for (k = 0; k < app->n; k++) {
+                    app->sorted[k] = 1;
+                }
             }
             app->pivotIndex = -1;
         }
@@ -598,6 +600,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
         if (wParam == 'R') {
             stopPlay(app);
+            clearCustomEdit(app);
             loadData(app, 1);
             resetToStart(app);
             return 0;

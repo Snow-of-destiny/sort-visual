@@ -44,6 +44,7 @@ typedef struct {
 
     int n;              /* 数组长度 */
     int truncated;      /* 是否因超过 REC_MAX_EVENTS 而截断 */
+    int failed;         /* 是否因内存分配失败而中止（UI 不得显示为完成） */
 } StepRecord;
 
 StepRecord* recCreate(int n);

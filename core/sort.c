@@ -418,6 +418,9 @@ void mergeSort(int* arr, int n, StepRecord* rec, Metric* met)
 
     tmp = (int*)malloc((size_t)n * sizeof(int));
     if (tmp == 0) {
+        if (rec != 0) {
+            rec->failed = 1;
+        }
         emit(rec, EV_DONE, -1, -1, 0, -1, L"内存不足，排序中止");
         return;
     }

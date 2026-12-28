@@ -2,7 +2,7 @@
 
 > 项目：排序算法可视化演示系统（Sort Visualizer）
 >
-> 文档版本：v1.2 · 验收日期：2026-12-25（MSVC 复验与重建复核：2026-12-26；PR #3 合并后最终复验：2026-12-27）
+> 文档版本：v1.3 · 验收日期：2026-12-25（MSVC 复验与重建复核：2026-12-26；PR #3 合并后阶段复验：2026-12-27；测试集与一致性修订复核：2026-12-28）
 >
 > 验收人：D 贾锐业（文档与验收负责人） · 复核：A 陈林 · 最终复验：A 陈林（Snow-of-destiny）
 
@@ -17,7 +17,7 @@
 | 依赖 | 仅 `user32.lib`、`gdi32.lib`，无第三方库 |
 | 仓库 | <https://github.com/Snow-of-destiny/sort-visual> |
 
-> 说明：功能验收阶段使用 TinyCC 构建；2026-12-26 已在本机 Visual Studio 2026（MSVC 19.52.37032，x64）按 README 完成 MSVC 复验，`build.bat` 退出码 0，测试 1119/1119 通过，日志见 [evidence/msvc-build.txt](evidence/msvc-build.txt)。**PR #3 合并后的最终复验（2026-12-27，main `34d2bdd`）**：MSVC 19.44.35230（x64），`build.bat` 退出码 0，测试 **1157/1157** 通过，日志见 [evidence/final-msvc-build-2026-12-27.txt](evidence/final-msvc-build-2026-12-27.txt)。
+> 说明：功能验收阶段使用 TinyCC 构建；2026-12-26 已在本机 Visual Studio 2026（MSVC 19.52.37032，x64）按 README 完成 MSVC 复验，`build.bat` 退出码 0，测试 1119/1119 通过，日志见 [evidence/msvc-build.txt](evidence/msvc-build.txt)。**PR #3 合并后的阶段复验（2026-12-27，main `34d2bdd`）**：MSVC 19.44.35230（x64），`build.bat` 退出码 0，测试 **1157/1157** 通过，日志见 [evidence/final-msvc-build-2026-12-27.txt](evidence/final-msvc-build-2026-12-27.txt)。2026-12-28 纳入 E 专项回归并完成一致性修订后，当前测试集共 **1720/1720** 通过，见 2.6–2.7。
 
 ## 二、构建与自动化测试
 
@@ -68,12 +68,12 @@ Build complete:
 - 仅有 MSVC 对 `_snwprintf` / `wcsncpy` 等传统 C 运行时函数的 C4996 安全告警，不阻断构建，不影响运行；
 - 完整日志见 [evidence/msvc-build.txt](evidence/msvc-build.txt)。
 
-### 2.4 PR #3 合并后的最终复验（2026-12-27）
+### 2.4 PR #3 合并后的阶段复验（2026-12-27）
 
 - 合并状态：PR #3 `fix(core): 加固快速排序递归与录制器快照上限并补充边界测试` 经 `Snow-of-destiny` 审核批准，已合并至 `main`，合并提交 `34d2bdd`；提交 `420abf3` 包含算法与测试修订；
 - 复验环境：Visual Studio 2022 Community 的 MSVC 19.44.35230（x64）；
 - 复验结果：按仓库根目录 `build.bat` 构建，应用与测试程序均编译通过，`build.bat` 退出码 0；`build\test_sort.exe` 输出 `PASS: 1157   FAIL: 0`、`ALL TESTS PASSED`；
-- 最终断言数由 PR #3 前的 1119 条增至 1157 条，新增快速排序极端输入与录制器快照上限等边界测试；
+- 断言数由 PR #3 前的 1119 条增至 1157 条，新增快速排序极端输入与录制器快照上限等边界测试；
 - 证据：[evidence/final-msvc-build-2026-12-27.txt](evidence/final-msvc-build-2026-12-27.txt)。
 
 ### 2.5 提交前演示模式视觉检查（2026-12-27，本机）
@@ -86,8 +86,16 @@ Build complete:
 
 ### 2.6 成员 E 专项回归测试纳入（2026-12-28）
 
-- 成员 E 后续提交的 `tests/test_player_datasets.c` 补齐了此前无专项覆盖的播放状态机测试，并补充数据集生成/解析及五排序边界回归；包内 `player.c/.h`、`datasets.c/.h` 及 `core/` 与仓库 `main` 字节一致，未替换现有产品源码，仅纳入新增测试。
+- 成员 E 后续提交的 `tests/test_player_datasets.c` 补齐了此前无专项覆盖的播放状态机测试，并补充数据集生成/解析及五排序边界回归；包内 `player.c/.h`、`datasets.c/.h` 及 `core/` 与仓库 `main` 字节一致，未替换现有产品源码，仅纳入新增测试（`d70443f`）。
 - 经 A 使用 MSVC 19.44.35230 x64 复核，`build.bat` 退出码 0；原 `test_sort.exe` **1157/1157** 通过，新增 `test_player_datasets.exe` **563/563** 通过，合计 **1720** 条断言全过；日志见 [evidence/msvc-build-2026-12-28.txt](evidence/msvc-build-2026-12-28.txt)。
+
+### 2.7 逻辑与文档一致性修订（2026-12-28）
+
+- **快捷键一致性：** 界面与演示脚本原先把 `R` 描述为“按当前预设重新载入”，实际该键会沿用自定义输入框内容；现改为按下 `R` 时清空自定义输入框，再按当前预设重新生成数据并回到起点（`ui/window.c`）。该分支已通过构建及代码路径审查，未在自动化测试中做 GUI 按键回放；空格与方向键沿用此前已完成的界面验收。
+- **异常/截断状态：** `StepRecord` 新增 `failed` 标记；归并排序辅助数组分配失败时置该标记并记录“内存不足，排序中止”事件；界面遇到 `EV_DONE` 且 `failed` 为真时不再把所有柱标成绿色，状态显示“排序中止”。录制被截断时到底显示“录制已截断”，不再笼统显示“已完成”（`core/recorder.h`、`core/sort.c`、`ui/window.c`、`ui/render.c`）。截断时最后一帧并非完整有序，也不应标记为全部就位。
+- **文档归属与状态：** 设计文档升为 v1.3，将成员分工明确为立项计划而非实际贡献；修正移动次数口径（插入排序每轮写回待插元素也计 1 次移动）并同步数据结构（`failed` 等字段）；验收标准勾选完成；实际评审与提交身份说明以可核验记录为准，移除无法核验的计划式“评审记录”。验收报告、交付清单、README 与 `Git_Workflow.md` 同步更新；C/E 协作者状态按 GitHub API 的 2026-12-28 实际状态记录。
+- **复验：** 在纳入 E 专项测试后的 `main` 上应用上述改动，重新用 Visual Studio 2022 Community / MSVC 19.44.35230 x64 执行 `build.bat`，退出码 0；`test_sort.exe` **1157/1157 通过**，`test_player_datasets.exe` **563/563 通过**，合计 **1720/1720**；完整输出见 [evidence/msvc-build-2026-12-28-final.txt](evidence/msvc-build-2026-12-28-final.txt)。
+- **验证限制：** 归并排序内存不足分支未用故障注入强制触发（仅构建通过并做代码路径检查）；截断/失败状态分支的静态语义已审阅，不将此小节表述为新增自动化断言覆盖。
 
 ## 三、功能验收矩阵
 
@@ -110,7 +118,7 @@ Build complete:
 | F-15 | 双缓冲 | 播放/拖动窗口 | 无闪烁、无黑边 | 与预期一致 | 通过 |
 | F-16 | 颜色语义 | 观察比较/交换/基准/有序 | 黄/红/紫/绿与图例一致 | 与预期一致 | 通过 |
 | F-17 | 统计一致性 | 任选中间步骤与最终汇总 | 比较/交换/移动数与事件日志一致 | 与预期一致 | 通过 |
-| F-18 | 快捷键 | 空格、`→`、`R` | 播放暂停/单步/重新载入 | 与预期一致 | 通过 |
+| F-18 | 快捷键 | 空格、`→`、`R` | 播放暂停/单步/清空自定义输入并按当前预设重新载入 | 空格、方向键此前已实测；`R` 修订后经构建及代码路径审查（未做 GUI 回放） | 通过（代码审查） |
 
 ## 四、边界与异常验收
 
@@ -183,9 +191,9 @@ Build complete:
 - 2026-12-26 将 `main`、8 个本地功能/文档分支与 `v1.0` 标签推送至 GitHub；PR #1/#2 已合并，冲突解决记录见 `docs/Git_Workflow.md` 与 `docs/evidence/merge_conflict.txt`；
 - 2026-12-26 完成 **MSVC 复验**：Visual Studio 2026 / MSVC 19.52.37032（x64），`build.bat` 退出码 0，`test_sort.exe` 1119/1119 通过，日志见 `docs/evidence/msvc-build.txt`。
 - 2026-12-26 重建复核：`build.bat` 再次通过，`test_sort.exe` 1119/1119；修正“载入 / 重置”在输入框为空时保留当前数组并回到第 1 步，截图比对重置前后图表区域像素一致。
-- 2026-12-27 **PR #3 合并后的最终复验**：PR #3 经 A（`Snow-of-destiny`）批准后合并，main 合并提交 `34d2bdd`；MSVC 19.44.35230 x64 下 `build.bat` 退出码 0，`test_sort.exe` 1157/1157 通过，日志见 `docs/evidence/final-msvc-build-2026-12-27.txt`。
+- 2026-12-27 **PR #3 合并后的阶段复验**：PR #3 经 A（`Snow-of-destiny`）批准后合并，main 合并提交 `34d2bdd`；MSVC 19.44.35230 x64 下 `build.bat` 退出码 0，`test_sort.exe` 1157/1157 通过，日志见 `docs/evidence/final-msvc-build-2026-12-27.txt`。
 - 2026-12-27 完成本机 `--demo` 与普通模式视觉检查（2560×1600、150% 缩放）：窗口完整、中文与配色正常、单步/自动播放/暂停/算法切换均正常，详见 2.5；同步修正演示脚本中的默认算法与分辨率说明。
 
-待完成：
+可选事项（非提交前必做）：
 
 1. （可选，非提交必需）如另行安排现场演示，建议提前确认投影效果：推荐投影分辨率 1920×1080、系统缩放 100%；本机 2560×1600/150% 下已通过 `--demo` 与普通模式的视觉检查（见 2.5）。

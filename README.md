@@ -99,9 +99,9 @@ build\test_player_datasets.exe :: 播放状态机、数据集与边界回归测�
 
 > PR #3 前基线复验：Visual Studio 2026 / MSVC 19.52.37032（x64），`build.bat` 退出码 0，`build\test_sort.exe` 输出 `PASS: 1119   FAIL: 0`，日志见 [docs/evidence/msvc-build.txt](docs/evidence/msvc-build.txt)。
 >
-> **最终复验（2026-12-27，PR #3 合并后的 main `34d2bdd`）**：MSVC 19.44.35230（x64），`build.bat` 退出码 0，`build\test_sort.exe` 输出 `PASS: 1157   FAIL: 0`，日志见 [docs/evidence/final-msvc-build-2026-12-27.txt](docs/evidence/final-msvc-build-2026-12-27.txt)。
+> **阶段复验（2026-12-27，PR #3 合并后的 main `34d2bdd`）**：MSVC 19.44.35230（x64），`build.bat` 退出码 0，`build\test_sort.exe` 输出 `PASS: 1157   FAIL: 0`，日志见 [docs/evidence/final-msvc-build-2026-12-27.txt](docs/evidence/final-msvc-build-2026-12-27.txt)。
 >
-> **增补回归（2026-12-28）**：合并成员 E 交付的独立专项测试后，`build.bat` 同时生成 `build\test_player_datasets.exe`；`test_sort.exe` 的 1157 条断言与此专项的 563 条断言均通过（合计 1720 条），详见 [docs/evidence/msvc-build-2026-12-28.txt](docs/evidence/msvc-build-2026-12-28.txt)。
+> **当前测试集复验（2026-12-28）**：纳入成员 E 提交的独立专项测试后，`build.bat` 同时生成 `build\test_player_datasets.exe`；`test_sort.exe` 的 1157 条断言与此专项的 563 条断言均通过（合计 1720 条），详见 [docs/evidence/msvc-build-2026-12-28.txt](docs/evidence/msvc-build-2026-12-28.txt)。随后的一致性修订已完成重新构建与同样 1720/1720 断言复验。
 
 等价的单条命令（与设计文档一致）：
 
@@ -140,7 +140,7 @@ build_tcc.bat
 启动后默认载入 20 个随机数据，可：
 
 1. 在左上角下拉框选择算法；
-2. 调整数据规模、选择预设或输入自定义数据，点击 **载入 / 重置**（输入框为空时保留当前数组，只回到第 1 步；按 `R` 重新生成）；
+2. 调整数据规模、选择预设或输入自定义数据，点击 **载入 / 重置**（输入框为空时保留当前数组，只回到第 1 步；按 `R` 会清空自定义输入并按当前预设重新生成）；
 3. 点击 **单步执行** 或 **自动播放** 观察排序过程，可随时暂停、调速；
 4. 播放结束后点击 **自动播放** 会从头重新演示。
 
@@ -150,7 +150,9 @@ build_tcc.bat
 |---|---|
 | `空格` | 自动播放 / 暂停 |
 | `→` | 单步执行 |
-| `R` | 重新载入（按当前预设生成新数据） |
+| `R` | 清空自定义输入并按当前预设重新生成数据 |
+
+> 快捷键由主窗口接收；在自定义输入框内按键属于文本输入，请先点击主界面空白处再使用上述快捷键。
 
 **演示模式（用于截图/展示）：**
 
@@ -206,7 +208,7 @@ sort-visual/
 
 - **比较次数**：每一次元素间大小比较（含与 pivot 的比较）；
 - **交换次数**：每一次 `swap(a[i], a[j])`；
-- **移动次数**：一次交换记 **2** 次移动；插入排序的移位、归并排序的回写各记 **1** 次移动（归并临时数组内部的写入不计入）；
+- **移动次数**：一次交换记 **2** 次移动；插入排序每次移位记 **1** 次，且每轮把待插入元素写回主数组也记 **1** 次（即使该轮没有发生移位）；归并排序回写主数组每个位置记 **1** 次（临时数组内部写入不计入）；
 - 界面右侧的实时统计通过重放 `0..cur` 的事件得到，因此**任意时刻的统计与最终汇总完全一致**。
 
 ## 测试与验收
@@ -255,7 +257,7 @@ build\test_player_datasets.exe  PASS: 563    FAIL: 0   ALL TESTS PASSED
 | [AI_Prompts_Log.md](AI_Prompts_Log.md) | 3 次代表性 AI 交互：完整提示词、AI 输出摘要、人工审查与修正 |
 | [docs/Acceptance_Report.md](docs/Acceptance_Report.md) | 验收矩阵、测试结果、截图证据与结论 |
 | [docs/Git_Workflow.md](docs/Git_Workflow.md) | 分支模型、提交记录、合并冲突演练与复现步骤 |
-| [docs/Demo_Script.md](docs/Demo_Script.md) | 课堂 3 分钟演示脚本 |
+| [docs/Demo_Script.md](docs/Demo_Script.md) | 可选演示脚本（3 分钟） |
 | [docs/Delivery_Checklist.md](docs/Delivery_Checklist.md) | 交付清单、文档规范与评分点自检 |
 
 ## Git 协作记录
@@ -267,17 +269,19 @@ build\test_player_datasets.exe  PASS: 563    FAIL: 0   ALL TESTS PASSED
 - 开发过程中**实际制造并解决了一次合并冲突**（冲突文件：README.md；解决方式：保留双方信息并统一措辞），冲突现场与合并记录（保留两个父提交）见 [docs/Git_Workflow.md](docs/Git_Workflow.md)；
 - 提交信息采用 `type(scope): 摘要` 约定（`feat` / `fix` / `docs` / `test` / `build`）。
 
-> 最新 `main` 的代码合并点为 `34d2bdd`，其后仅有文档、验收记录与分支清理提交；10 个已合并的功能/文档分支已归档清理，历史与分支快照见 [docs/evidence/branches_final_2026-12-27.txt](docs/evidence/branches_final_2026-12-27.txt)。GitHub 管理访问页显示 C（`bei-1441`）与 E（`youmos0`）的协作者邀请处于待接受状态（截至 2026-12-27）。
+> 截至 2026-12-28，`main` 已包含 PR #1/#2/#3、文档与分支清理提交、成员 E 的专项回归测试，以及 R 快捷键与异常状态的代码修订；完整历史以提交记录为准。10 个已合并的功能/文档分支已归档清理，历史与分支快照见 [docs/evidence/branches_final_2026-12-27.txt](docs/evidence/branches_final_2026-12-27.txt)。GitHub 现有 5 名协作者均已加入：A（admin）、B/C/D/E（write），C（`bei-1441`）与 E（`youmos0`）的邀请均已接受（API 核实于 2026-12-28）。
 
 ## 团队成员
 
-| 成员 | 角色 | 主要贡献 |
+| 成员 | 立项角色 | 计划职责 |
 |---|---|---|
 | **A 陈林** | 项目负责人 / Git 管理 / 集成 | 建库与分支策略、PR Review 与合并、冲突演练、主程序组装、README 统稿 |
 | **B 原子甲** | 核心算法工程师 | `core/` 五种排序、事件记录器、统计模块与算法测试 |
 | **C 李承倍** | UI / 可视化工程师 | Win32 窗口与控件、GDI 双缓冲柱状图、颜色语义与中文界面 |
 | **D 贾锐业** | 文档与验收负责人 | 设计文档统稿、`AI_Prompts_Log.md` 汇编、README 校对、验收报告与交付清单 |
 | **E 张宇航** | 交互与测试工程师 | 播放状态机、数据集生成、边界用例与回归测试 |
+
+> 说明：团队成员表描述的是立项时的角色与计划分工，不等同于实际提交归属；可核验的 Git 提交身份与评审记录见 [docs/Git_Workflow.md](docs/Git_Workflow.md) 及仓库历史。E 于后续提交的独立专项测试已由 A 复核纳入，见 [docs/Acceptance_Report.md](docs/Acceptance_Report.md) 2.6。
 
 ## 许可证
 

@@ -2,7 +2,7 @@
 
 > 依据：《计算机专业与研讨》综合实验要求（文档规范 20% / Git 协作 30% / Vibe Coding 与 AI_Prompts_Log 25% / 程序实现与展示 25%）
 >
-> 检查人：D 贾锐业 · 日期：2026-12-26（A 陈林最终复核与同步：2026-12-27）
+> 检查人：D 贾锐业 · 日期：2026-12-26（A 陈林复核与同步：2026-12-27；一致性修订：2026-12-28）
 
 ## 一、交付物清单
 
@@ -15,7 +15,7 @@
 | 5 | README | 简介、安装/运行、截图、贡献者、许可证 | [README.md](../README.md) | 完成 |
 | 6 | 运行截图 | 高清、真实运行、覆盖主要功能 | [docs/images/](images/README.md) | 6 张 |
 | 7 | 验收报告 | 测试矩阵、边界、性能、结论 | [docs/Acceptance_Report.md](Acceptance_Report.md) | 完成 |
-| 8 | 演示脚本 | 3 分钟课堂演示流程与问答 | [docs/Demo_Script.md](Demo_Script.md) | 完成 |
+| 8 | 演示脚本 | 可选 3 分钟演示流程与问答 | [docs/Demo_Script.md](Demo_Script.md) | 完成 |
 | 9 | Git 工作流 | 分支模型、提交规范、冲突演练 | [docs/Git_Workflow.md](Git_Workflow.md) | 完成 |
 | 10 | 许可证 | 开源许可证 | [LICENSE](../LICENSE) | MIT |
 
@@ -45,9 +45,9 @@
 | 评分项 | 分值 | 本项目对应材料 | 自评 |
 |---|---|---|---|
 | 文档规范 | 20% | 设计文档、README、验收报告、演示脚本；多级标题/表格/图片/列表齐全 | 19/20 |
-| Git 协作 | 30% | 功能/文档分支、模块化提交、合并、冲突演练、评审记录 | 26/30（PR #1/#2/#3 已合并，其中 PR #3 经 A 审核批准；C/E 的协作者邀请待接受） |
+| Git 协作 | 30% | 功能/文档分支、模块化提交、合并、冲突演练、评审记录 | 26/30（PR #1/#2/#3 已合并，其中 PR #3 经 A 审核批准；C/E 已接受协作者邀请，实际提交归属与评审见 Git 记录） |
 | Vibe Coding | 25% | 3 次真实交互、完整提示词、AI 初稿缺陷与人工修正、测试兜底 | 23/25 |
-| 程序实现与展示 | 25% | 可运行程序、5 种算法、双缓冲 UI、边界与性能、课堂演示脚本 | 24/25 |
+| 程序实现与展示 | 25% | 可运行程序、5 种算法、双缓冲 UI、边界与性能、可选演示脚本 | 24/25 |
 
 > 自评仅用于提交前查漏补缺，最终成绩以教师评定为准。
 
@@ -55,7 +55,7 @@
 
 | 课程要求 | 对应材料 | 状态 |
 |---|---|---|
-| 组建 4–6 人团队，初始化 `README.md`、`.gitignore` 并添加成员 | 5 人分工表；仓库根目录含 README 与 .gitignore；A/B/D 有提交身份 | 基本完成：GitHub 已向 C（`bei-1441`）与 E（`youmos0`）发出协作者邀请，当前等待两人接受；其余项完成 |
+| 组建 4–6 人团队，初始化 `README.md`、`.gitignore` 并添加成员 | 5 人分工表；仓库根目录含 README 与 .gitignore；5 人均已加入协作者，A/B/D 有提交身份 | 完成：GitHub API 核实 5 名成员均为协作者（C `bei-1441`、E `youmos0` 已接受邀请，无待处理邀请，2026-12-28） |
 | 成员克隆仓库并创建功能分支 | 开发期远端共 11 个分支（`main` + 10 个功能/文档分支）；全部合并后已清理旧分支，清理前快照见 [docs/evidence/branches_final_2026-12-27.txt](evidence/branches_final_2026-12-27.txt) | 完成 |
 | 设计文档包含多级标题、列表、加粗、图片、分工表格 | 设计文档含 3 张图、5 人分工表、FR/接口/验收章节 | 完成 |
 | 提交、推送、发起 PR、Code Review | 完整提交历史、PR #1/#2/#3、合并与评审记录 | 完成（PR #3 由 `Snow-of-destiny` 审核批准并合并；其余早期分支本地合并） |
@@ -65,20 +65,20 @@
 | 功能分支并行开发 | `feature/*` 与 `docs/*` 的提交与合并拓扑 | 完成 |
 | 人为制造并解决一次合并冲突 | README 冲突现场、解决说明、保留两个父提交 | 完成 |
 | README 含安装运行、高清截图、贡献者、许可证 | README + 6 张截图 + 5 人表 + MIT | 完成 |
-| 演示脚本与 Git / Vibe Coding 心得 | [Demo_Script.md](Demo_Script.md)、README 协作记录 | 完成 |
+| 可选演示脚本与 Git / Vibe Coding 心得 | [Demo_Script.md](Demo_Script.md)、README 协作记录 | 完成 |
 | 最终提交仓库链接、设计文档、AI 日志、源码、README | 本清单第一节 | 完成 |
 
 > 说明：选题审核反馈为教师给出的“可以（通过）”，已由 A 于 2026-12-27 据实补记；除此之外的课程要求均有仓库内材料对应。
 >
-> 协作者核对（2026-12-27）：仓库 Settings → Collaborators 显示 `XiaoYuan-acm`、`jerry-9116` 已接受为协作者；`bei-1441` 与 `youmos0` 的两张协作者邀请为“待审核邀请/等待回复”。**待 C、E 各自登录账号接受后，GitHub 协作者列表才会完整生效**。
+> 协作者核对（2026-12-28）：GitHub API 显示仓库有 5 名协作者：`Snow-of-destiny`（admin）、`XiaoYuan-acm`、`jerry-9116`、`bei-1441`、`youmos0`（均为 write），待处理邀请列表为空。成员实际提交身份另见 `docs/Git_Workflow.md` 第一节说明，协作者权限不等同于实际贡献。
 
 ## 六、提交前最后检查
 
 - [x] 在干净目录重新构建通过（TinyCC 验收构建 + MSVC 复验构建）；
-- [x] `test_sort.exe` 全量通过（PR #3 合并后最终 main：1157/1157；PR #3 前基线：1119/1119）；2026-12-28 纳入成员 E 专项回归后，`test_player_datasets.exe` 563/563 通过，合计 1720/1720；
+- [x] `test_sort.exe` 全量通过（PR #3 合并后阶段复验：1157/1157；PR #3 前基线：1119/1119）；2026-12-28 纳入成员 E 专项回归后，`test_player_datasets.exe` 563/563 通过，合计 1720/1720；一致性修订后复验同结果，见 `docs/evidence/msvc-build-2026-12-28-final.txt`；
 - [x] 六张截图均为最终版本界面；
-- [x] 设计文档版本号、日期、成员姓名已更新；
+- [x] 设计文档版本号、日期、成员姓名已更新（v1.3，2026-12-28）；
 - [x] 压缩包不包含临时文件、调试日志与旧截图；
-- [x] MSVC 复验完成：PR #3 前 `VS 2026 / MSVC 19.52.37032 x64`（2026-12-26，`build.bat` 退出码 0，1119/1119，见 `docs/evidence/msvc-build.txt`）；PR #3 合并后 `MSVC 19.44.35230 x64`（2026-12-27，`build.bat` 退出码 0，1157/1157，见 `docs/evidence/final-msvc-build-2026-12-27.txt`）；纳入 E 专项回归后（2026-12-28，`build.bat` 退出码 0，`test_sort` 1157/1157 + `test_player_datasets` 563/563，见 `docs/evidence/msvc-build-2026-12-28.txt`）；
+- [x] MSVC 复验完成：PR #3 前 `VS 2026 / MSVC 19.52.37032 x64`（2026-12-26，`build.bat` 退出码 0，1119/1119，见 `docs/evidence/msvc-build.txt`）；PR #3 合并后 `MSVC 19.44.35230 x64`（2026-12-27，`build.bat` 退出码 0，1157/1157，见 `docs/evidence/final-msvc-build-2026-12-27.txt`）；纳入 E 专项回归后（2026-12-28，`build.bat` 退出码 0，`test_sort` 1157/1157 + `test_player_datasets` 563/563，见 `docs/evidence/msvc-build-2026-12-28.txt`）；在纳入 E 测试后的 main `d70443f` 上完成一致性修订，重新构建并再次通过同样 1720/1720（见 `docs/evidence/msvc-build-2026-12-28-final.txt`）；
 - [x] GitHub 推送完成；10 个已合并的旧功能/文档分支已清理，远端最终保留 `main` 与 `v1.0` 标签，清理前分支快照有留存；
 - [x] PR 页面（PR #1/#2/#3 已合并；PR #3 经 `Snow-of-destiny` 审核批准；其余早期分支采用本地合并记录，未单独创建 PR）。
