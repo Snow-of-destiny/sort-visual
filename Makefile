@@ -11,13 +11,16 @@ APP_SRC  = main.c datasets.c player.c \
            ui/window.c ui/render.c
 TEST_SRC = tests/test_sort.c datasets.c \
            core/sort.c core/recorder.c core/metrics.c
+TEST_E_SRC = tests/test_player_datasets.c player.c datasets.c \
+             core/sort.c core/recorder.c core/metrics.c
 HEADERS  = core/sort.h core/recorder.h core/metrics.h datasets.h player.h \
            ui/app.h ui/render.h ui/window.h ui/style.h
 
 APP_EXE  = sort_visual.exe
 TEST_EXE = test_sort.exe
+TEST_E_EXE = test_player_datasets.exe
 
-all: $(APP_EXE) $(TEST_EXE)
+all: $(APP_EXE) $(TEST_EXE) $(TEST_E_EXE)
 
 $(APP_EXE): $(APP_SRC) $(HEADERS)
 	$(CC) $(CFLAGS) -o $@ $(APP_SRC) $(LDFLAGS) $(LDLIBS)
@@ -25,10 +28,14 @@ $(APP_EXE): $(APP_SRC) $(HEADERS)
 $(TEST_EXE): $(TEST_SRC) $(HEADERS)
 	$(CC) $(CFLAGS) -o $@ $(TEST_SRC)
 
-test: $(TEST_EXE)
+$(TEST_E_EXE): $(TEST_E_SRC) $(HEADERS)
+	$(CC) $(CFLAGS) -o $@ $(TEST_E_SRC)
+
+test: $(TEST_EXE) $(TEST_E_EXE)
 	./$(TEST_EXE)
+	./$(TEST_E_EXE)
 
 clean:
-	rm -f $(APP_EXE) $(TEST_EXE)
+	rm -f $(APP_EXE) $(TEST_EXE) $(TEST_E_EXE)
 
 .PHONY: all test clean

@@ -15,7 +15,7 @@ if errorlevel 1 (
 
 if not exist build mkdir build
 
-echo [1/2] Building application ...
+echo [1/3] Building application ...
 cl /nologo /utf-8 /DUNICODE /D_UNICODE /W3 /O2 /Fo:build\ ^
    main.c datasets.c player.c ^
    core\sort.c core\recorder.c core\metrics.c ^
@@ -27,7 +27,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [2/2] Building tests ...
+echo [2/3] Building core/recorder/datasets tests ...
 cl /nologo /utf-8 /DUNICODE /D_UNICODE /W3 /O2 /Fo:build\ ^
    tests\test_sort.c datasets.c ^
    core\sort.c core\recorder.c core\metrics.c ^
@@ -37,9 +37,22 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo [3/3] Building player/datasets regression tests ...
+cl /nologo /utf-8 /DUNICODE /D_UNICODE /W3 /O2 /Fo:build\ ^
+   tests\test_player_datasets.c player.c datasets.c ^
+   core\sort.c core\recorder.c core\metrics.c ^
+   /Fe:build\test_player_datasets.exe
+if errorlevel 1 (
+    echo [ERROR] Player/datasets test build failed.
+    exit /b 1
+)
+
 echo.
 echo Build complete:
 echo   app:  build\sort_visual.exe
-echo   test: build\test_sort.exe
-echo Run tests: build\test_sort.exe
+echo   core test: build\test_sort.exe
+echo   player/datasets test: build\test_player_datasets.exe
+echo Run tests:
+echo   build\test_sort.exe
+echo   build\test_player_datasets.exe
 endlocal

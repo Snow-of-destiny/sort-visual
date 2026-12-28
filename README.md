@@ -94,11 +94,14 @@ build.bat
 ```text
 build\sort_visual.exe   :: 主程序
 build\test_sort.exe     :: 算法与数据模块测试
+build\test_player_datasets.exe :: 播放状态机、数据集与边界回归测试（E 交付，已纳入）
 ```
 
 > PR #3 前基线复验：Visual Studio 2026 / MSVC 19.52.37032（x64），`build.bat` 退出码 0，`build\test_sort.exe` 输出 `PASS: 1119   FAIL: 0`，日志见 [docs/evidence/msvc-build.txt](docs/evidence/msvc-build.txt)。
 >
 > **最终复验（2026-12-27，PR #3 合并后的 main `34d2bdd`）**：MSVC 19.44.35230（x64），`build.bat` 退出码 0，`build\test_sort.exe` 输出 `PASS: 1157   FAIL: 0`，日志见 [docs/evidence/final-msvc-build-2026-12-27.txt](docs/evidence/final-msvc-build-2026-12-27.txt)。
+>
+> **增补回归（2026-12-28）**：合并成员 E 交付的独立专项测试后，`build.bat` 同时生成 `build\test_player_datasets.exe`；`test_sort.exe` 的 1157 条断言与此专项的 563 条断言均通过（合计 1720 条），详见 [docs/evidence/msvc-build-2026-12-28.txt](docs/evidence/msvc-build-2026-12-28.txt)。
 
 等价的单条命令（与设计文档一致）：
 
@@ -113,8 +116,8 @@ cl /utf-8 /DUNICODE /D_UNICODE /W3 /O2 main.c ^
 ### 方式二：MinGW-w64 / Make
 
 ```bash
-make          # 生成 sort_visual.exe 与 test_sort.exe
-make test     # 运行测试
+make          # 生成 sort_visual.exe、test_sort.exe 与 test_player_datasets.exe
+make test     # 运行两套自动化测试
 make clean
 ```
 
@@ -173,7 +176,9 @@ sort-visual/
 │  ├─ render.c/.h            # 全部 GDI 绘制（双缓冲）
 │  ├─ app.h                  # 应用状态与控件 ID
 │  └─ style.h                # 颜色与字体规范
-├─ tests/test_sort.c         # 算法/录制/数据集测试（1157 条断言）
+├─ tests/
+│  ├─ test_sort.c            # 算法/录制/数据集测试（1157 条断言）
+│  └─ test_player_datasets.c # 播放/数据集/边界回归测试（563 条断言，E 交付）
 ├─ tools/                    # 截图与 UI 冒烟测试脚本（PowerShell）
 ├─ docs/                     # 设计文档配图、验收报告、Git 说明
 ├─ build.bat                 # MSVC 一键构建
@@ -210,6 +215,7 @@ sort-visual/
 
 ```bat
 build\test_sort.exe
+build\test_player_datasets.exe
 ```
 
 覆盖内容：
@@ -221,12 +227,14 @@ build\test_sort.exe
 - 每步快照与 `EV_SWAP`/`EV_OVERWRITE` 事件的转移一致性、`INT_MIN`/`INT_MAX` 极值、`recCreate`/`recSnapshot` 边界与 20 万事件上限的真实截断测试；
 - 快速排序 n=256 全相同最坏输入的正确性与比较/交换/移动计数校验；
 - 自定义输入解析：中英文分隔符、非法字符、越界、超量等错误码。
+- 新增 `test_player_datasets.c`（成员 E 交付，A 复核纳入）：播放器初始化/重置/回退/调速/文件末尾停止、空指针防守，数据预设可复现性，20+ 种自定义输入边界与错误码，五种算法 × 四种预设 × 多种规模的快照/计数/边界回归。
 
 最近一次运行结果：
 
 ```text
-PASS: 1157   FAIL: 0
-ALL TESTS PASSED
+build\test_sort.exe             PASS: 1157   FAIL: 0   ALL TESTS PASSED
+build\test_player_datasets.exe  PASS: 563    FAIL: 0   ALL TESTS PASSED
+合计 1720 条断言通过
 ```
 
 ### 人工验收

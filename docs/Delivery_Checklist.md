@@ -36,7 +36,7 @@
 - [x] 源码 UTF-8，宽字符 API 成对使用；
 - [x] 所有 GDI 对象在使用后释放，完整播放一轮 GDI 对象数不变；
 - [x] 编译产物（`*.exe`、`build/`）已被 `.gitignore` 排除；
-- [x] `main` 最新提交可编译、`test_sort.exe` 全绿；
+- [x] `main` 最新提交可编译、`test_sort.exe` 与 `test_player_datasets.exe` 全绿；
 - [x] 分支命名、提交信息符合约定；
 - [x] 合并冲突演练有现场记录与解决说明。
 
@@ -75,10 +75,10 @@
 ## 六、提交前最后检查
 
 - [x] 在干净目录重新构建通过（TinyCC 验收构建 + MSVC 复验构建）；
-- [x] `test_sort.exe` 全量通过（PR #3 合并后最终 main：1157/1157；PR #3 前基线：1119/1119）；
+- [x] `test_sort.exe` 全量通过（PR #3 合并后最终 main：1157/1157；PR #3 前基线：1119/1119）；2026-12-28 纳入成员 E 专项回归后，`test_player_datasets.exe` 563/563 通过，合计 1720/1720；
 - [x] 六张截图均为最终版本界面；
 - [x] 设计文档版本号、日期、成员姓名已更新；
 - [x] 压缩包不包含临时文件、调试日志与旧截图；
-- [x] MSVC 复验完成：PR #3 前 `VS 2026 / MSVC 19.52.37032 x64`（2026-12-26，`build.bat` 退出码 0，1119/1119，见 `docs/evidence/msvc-build.txt`）；PR #3 合并后最终 `MSVC 19.44.35230 x64`（2026-12-27，`build.bat` 退出码 0，1157/1157，见 `docs/evidence/final-msvc-build-2026-12-27.txt`）；
+- [x] MSVC 复验完成：PR #3 前 `VS 2026 / MSVC 19.52.37032 x64`（2026-12-26，`build.bat` 退出码 0，1119/1119，见 `docs/evidence/msvc-build.txt`）；PR #3 合并后 `MSVC 19.44.35230 x64`（2026-12-27，`build.bat` 退出码 0，1157/1157，见 `docs/evidence/final-msvc-build-2026-12-27.txt`）；纳入 E 专项回归后（2026-12-28，`build.bat` 退出码 0，`test_sort` 1157/1157 + `test_player_datasets` 563/563，见 `docs/evidence/msvc-build-2026-12-28.txt`）；
 - [x] GitHub 推送完成；10 个已合并的旧功能/文档分支已清理，远端最终保留 `main` 与 `v1.0` 标签，清理前分支快照有留存；
 - [x] PR 页面（PR #1/#2/#3 已合并；PR #3 经 `Snow-of-destiny` 审核批准；其余早期分支采用本地合并记录，未单独创建 PR）。
